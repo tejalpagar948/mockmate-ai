@@ -87,10 +87,6 @@ export default function RootLayout({
   return (
     <ClerkProvider appearance={clerkAppearance}>
       <html lang="en">
-        <head>
-          <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        </head>
-
         <body className={sora.className} suppressHydrationWarning>
           <div className="relative min-h-screen overflow-hidden bg-[#0B0B14] text-slate-200 antialiased">
             <StarField />
