@@ -14,7 +14,7 @@ export default function FaqItem({
   onToggle,
 }: FaqItemProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02]">
+    <div className="overflow-hidden rounded-2xl border border-white/5 bg-[#0E0E10]">
       <button
         onClick={onToggle}
         aria-expanded={isOpen}
@@ -24,7 +24,7 @@ export default function FaqItem({
           {question}
         </span>
         <ChevronDown
-          className={`h-4 w-4 shrink-0 text-violet-400 transition-transform ${isOpen ? 'rotate-180' : ''
+          className={`h-4 w-4 shrink-0 text-[#FF5000] transition-transform ${isOpen ? 'rotate-180' : ''
             }`}
         />
       </button>

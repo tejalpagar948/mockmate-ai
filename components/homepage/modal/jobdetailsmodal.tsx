@@ -130,14 +130,14 @@ export default function JobDetailsModal({
       />
 
       {/* modal */}
-      <div className="relative flex h-full sm:max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#1A1428] to-[#0F0B17] shadow-2xl shadow-violet-950/50">
+      <div className="relative flex h-full sm:max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#21160E] to-[#0E0E10] shadow-2xl shadow-black/50">
         {/* decorative glow */}
-        <div className="pointer-events-none absolute -top-20 -right-20 h-48 w-48 rounded-full bg-violet-600/20 blur-3xl" />
+        <div className="pointer-events-none absolute -top-20 -right-20 h-48 w-48 rounded-full bg-[#FF5000]/15 blur-3xl" />
 
         {/* header */}
         <div className="relative flex shrink-0 items-start justify-between border-b border-white/5 p-6">
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-600/15 text-violet-300">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF5000]/15 text-[#FF6A24]">
               <Sparkles className="h-5 w-5" />
             </span>
 
@@ -167,7 +167,7 @@ export default function JobDetailsModal({
             <label
               htmlFor="jobPosition"
               className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-300">
-              <Briefcase className="h-4 w-4 text-violet-400" />
+              <Briefcase className="h-4 w-4 text-[#FF5000]" />
               Job position
             </label>
 
@@ -177,7 +177,7 @@ export default function JobDetailsModal({
               value={jobPosition}
               onChange={(e) => setJobPosition(e.target.value)}
               placeholder="e.g. Frontend Engineer at Google"
-              className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-colors focus:border-violet-500/50 focus:ring-2 focus:ring-violet-500/20"
+              className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-colors focus:border-[#FF5000]/50 focus:ring-2 focus:ring-[#FF5000]/20"
             />
           </div>
 
@@ -187,7 +187,7 @@ export default function JobDetailsModal({
             <label
               htmlFor="skills"
               className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-300">
-              <Sparkles className="h-4 w-4 text-violet-400" />
+              <Sparkles className="h-4 w-4 text-[#FF5000]" />
               Your skills
             </label>
 
@@ -197,7 +197,7 @@ export default function JobDetailsModal({
               onChange={(e) => setSkills(e.target.value)}
               placeholder="e.g. React, TypeScript, System Design, REST APIs"
               rows={3}
-              className="w-full resize-none rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-colors focus:border-violet-500/50 focus:ring-2 focus:ring-violet-500/20"
+              className="w-full resize-none rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-colors focus:border-[#FF5000]/50 focus:ring-2 focus:ring-[#FF5000]/20"
             />
 
             <p className="mt-1.5 text-xs text-slate-500">
@@ -211,7 +211,7 @@ export default function JobDetailsModal({
             <label
               htmlFor="customYearsExperience"
               className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-300">
-              <Clock className="h-4 w-4 text-violet-400" />
+              <Clock className="h-4 w-4 text-[#FF5000]" />
               Years of experience
             </label>
 
@@ -222,7 +222,7 @@ export default function JobDetailsModal({
                   type="button"
                   onClick={() => setYearsOfExperience(option)}
                   className={`rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors ${yearsOfExperience === option
-                    ? 'border-violet-500/50 bg-violet-600/20 text-violet-200'
+                    ? 'border-[#FF5000]/50 bg-[#FF5000]/15 text-[#ffd4c2]'
                     : 'border-white/10 bg-black/20 text-slate-400 hover:border-white/20 hover:text-white'
                     }`}>
                   {option}
@@ -236,7 +236,7 @@ export default function JobDetailsModal({
               value={yearsOfExperience}
               onChange={(e) => setYearsOfExperience(e.target.value)}
               placeholder="Or type your own, e.g. 6 years"
-              className="mt-3 w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-colors focus:border-violet-500/50 focus:ring-2 focus:ring-violet-500/20"
+              className="mt-3 w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-colors focus:border-[#FF5000]/50 focus:ring-2 focus:ring-[#FF5000]/20"
             />
           </div>
         </div>
@@ -253,7 +253,7 @@ export default function JobDetailsModal({
           <button
             onClick={handleSubmit}
             disabled={!isValid || loading}
-            className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/30 transition-colors hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-violet-600">
+            className="inline-flex items-center gap-2 rounded-xl bg-[#FF5000] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#FF5000]/30 transition-colors hover:bg-[#FF6A24] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#FF5000]">
             {loading ? (
               <>
                 <LoaderCircle className="h-4 w-4 animate-spin" />

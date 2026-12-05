@@ -23,22 +23,20 @@ export function HeroScore({
 
   const scoreColor =
     percent >= 85
-      ? 'text-green-400'
-      : percent >= 70
-        ? 'text-violet-400'
-        : 'text-red-400';
+      ? 'text-[#FF5101]'
+      : 'text-[#FF6A24]';
   const scoreBg =
     percent >= 85
-      ? 'from-green-500/20 to-green-500/0'
-      : 'from-violet-500/20 to-violet-500/0';
-  const ringColor = percent >= 85 ? '#4ade80' : '#a78bfa';
+      ? 'from-[#FF5101]/20 to-[#FF5101]/0'
+      : 'from-[#FF5000]/15 to-[#FF5000]/0';
+  const ringColor = '#FF5101';
 
   const { openModal } = useInterviewModal();
 
   return (
     <div className='relative z-10 mx-auto max-w-7xl px-6 pt-4 pb-4 lg:px-8 lg:pt-8'>
       <div
-        className={`rounded-2xl border border-white/[0.07] bg-gradient-to-br ${scoreBg} bg-[#12121a] p-6 mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-6`}>
+        className={`rounded-2xl border border-white/[0.07] bg-gradient-to-br ${scoreBg} bg-[#0E0E10] p-6 mb-6 flex flex-col sm:flex-row items-start sm:items-center gap-6`}>
         {/* Ring */}
         <div className="relative">
           <svg width="120" height="120" className="-rotate-90">
@@ -78,7 +76,7 @@ export function HeroScore({
         {showNewInterviewButton && (
           <button
             onClick={openModal}
-            className="sm:ml-auto bg-violet-600 hover:bg-violet-500 transition-colors text-white text-sm font-medium px-5 py-2.5 rounded-xl flex items-center gap-2 shrink-0">
+            className="sm:ml-auto bg-[#FF5000] hover:bg-[#FF6A24] transition-colors text-white text-sm font-medium px-5 py-2.5 rounded-xl flex items-center gap-2 shrink-0">
             <svg
               width="15"
               height="15"

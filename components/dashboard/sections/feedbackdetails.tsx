@@ -35,32 +35,32 @@ export default function FeedbackDetails({
         setExpandedId((prev) => (prev === id ? null : id));
     };
 
-    // Unified color tokens (matches dashboard: emerald / violet / red)
+    // Unified color tokens (matches dashboard brand: #FF5101 / #FF6A24)
     const tone = (rating: number) => {
         if (rating >= 8) {
             return {
-                text: "text-emerald-400",
-                bg: "bg-emerald-500/10",
-                border: "border-emerald-500/20",
-                bar: "bg-emerald-400",
-                glow: "shadow-[0_0_20px_-4px_rgba(52,211,153,0.4)]",
+                text: "text-[#FF6A24]",
+                bg: "bg-[#FF5000]/10",
+                border: "border-[#FF5000]/20",
+                bar: "bg-[#FF5101]",
+                glow: "shadow-[0_0_20px_-4px_rgba(255,81,1,0.4)]",
             };
         }
         if (rating >= 5) {
             return {
-                text: "text-violet-300",
-                bg: "bg-violet-500/10",
-                border: "border-violet-500/20",
-                bar: "bg-violet-400",
-                glow: "shadow-[0_0_20px_-4px_rgba(139,92,246,0.4)]",
+                text: "text-[#FF5101]",
+                bg: "bg-[#FF5101]/10",
+                border: "border-[#FF5101]/20",
+                bar: "bg-[#FF5101]",
+                glow: "shadow-[0_0_20px_-4px_rgba(255,81,1,0.3)]",
             };
         }
         return {
-            text: "text-red-400",
-            bg: "bg-red-500/10",
-            border: "border-red-500/20",
-            bar: "bg-red-400",
-            glow: "shadow-[0_0_20px_-4px_rgba(248,113,113,0.4)]",
+            text: "text-[#FF6A24]",
+            bg: "bg-[#FF5000]/10",
+            border: "border-[#FF6A24]/20",
+            bar: "bg-[#FF6A24]",
+            glow: "shadow-[0_0_20px_-4px_rgba(255,106,36,0.4)]",
         };
     };
 
@@ -70,12 +70,12 @@ export default function FeedbackDetails({
                 {bestQuestion && (
                     <button
                         onClick={() => setExpandedId(bestQuestion.id)}
-                        className={`text-left bg-[#12121a] hover:border-emerald-500/40 hover:-translate-y-0.5 rounded-2xl p-5 transition-all duration-500 opacity-100 translate-y-0`}
+                        className={`text-left bg-[#0E0E10] hover:border-[#FF5000]/40 hover:-translate-y-0.5 rounded-2xl p-5 transition-all duration-500 opacity-100 translate-y-0`}
                         style={{ transitionDelay: mounted ? "200ms" : "0ms" }}
                     >
                         <div className="flex items-center gap-2 mb-2">
-                            <TrendingUp size={16} className="text-emerald-400" />
-                            <span className="text-xs uppercase tracking-wide font-medium text-emerald-400">
+                            <TrendingUp size={16} className="text-[#FF6A24]" />
+                            <span className="text-xs uppercase tracking-wide font-medium text-[#FF6A24]">
                                 Strongest Answer
                             </span>
                         </div>
@@ -87,13 +87,13 @@ export default function FeedbackDetails({
                 {weakestQuestion && (
                     <button
                         onClick={() => setExpandedId(weakestQuestion.id)}
-                        className={`text-left bg-[#12121a] hover:border-red-500/40 hover:-translate-y-0.5 rounded-2xl p-5 transition-all duration-500 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                        className={`text-left bg-[#0E0E10] hover:border-[#FF6A24]/40 hover:-translate-y-0.5 rounded-2xl p-5 transition-all duration-500 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                             }`}
                         style={{ transitionDelay: mounted ? "300ms" : "0ms" }}
                     >
                         <div className="flex items-center gap-2 mb-2">
-                            <TrendingDown size={16} className="text-red-400" />
-                            <span className="text-xs uppercase tracking-wide font-medium text-red-400">
+                            <TrendingDown size={16} className="text-[#FF6A24]" />
+                            <span className="text-xs uppercase tracking-wide font-medium text-[#FF6A24]">
                                 Needs Improvement
                             </span>
                         </div>
@@ -115,7 +115,7 @@ export default function FeedbackDetails({
                     return (
                         <div
                             key={item?.id}
-                            className={`bg-[#12121a] rounded-3xl overflow-hidden transition-all duration-500 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                            className={`bg-[#0E0E10] rounded-3xl overflow-hidden transition-all duration-500 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                                 }`}
                             style={{ transitionDelay: mounted ? `${350 + index * 80}ms` : "0ms" }}
                         >
@@ -137,7 +137,7 @@ export default function FeedbackDetails({
                                     </div>
 
                                     <div className="min-w-0">
-                                        <p className="text-md text-white truncate group-hover:text-violet-200 transition-colors mb-1.5">
+                                        <p className="text-md text-white truncate group-hover:text-[#ffd4c2] transition-colors mb-1.5">
                                             {item?.question}
                                         </p>
                                     </div>
@@ -145,27 +145,27 @@ export default function FeedbackDetails({
 
                                 <ChevronDown
                                     size={18}
-                                    className={`shrink-0 text-gray-500 transition-transform duration-300 ${isOpen ? "rotate-180 text-violet-400" : ""
+                                    className={`shrink-0 text-gray-500 transition-transform duration-300 ${isOpen ? "rotate-180 text-[#FF5000]" : ""
                                         }`}
                                 />
                             </button>
 
                             {isOpen && (
                                 <div className="px-5 pb-5 grid gap-3 accordion-open">
-                                    <div className="!bg-[#ef444415] rounded-2xl p-4 fade-in-item">
-                                        <p className="text-xs font-medium text-red-400 mb-1.5">
+                                    <div className="!bg-[#FF6A2415] rounded-2xl p-4 fade-in-item">
+                                        <p className="text-xs font-medium text-[#FF6A24] mb-1.5">
                                             Your Answer
                                         </p>
                                         <p className="text-sm text-gray-300">{item?.userAnswer}</p>
                                     </div>
-                                    <div className="bg-emerald-500/5 rounded-2xl p-4 fade-in-item">
-                                        <p className="text-xs font-medium text-emerald-400 mb-1.5">
+                                    <div className="bg-[#FF5000]/5 rounded-2xl p-4 fade-in-item">
+                                        <p className="text-xs font-medium text-[#FF6A24] mb-1.5">
                                             Correct Answer
                                         </p>
                                         <p className="text-sm text-gray-300">{item?.correctAnswer}</p>
                                     </div>
-                                    <div className="!bg-[#8b5cf615] rounded-2xl p-4 fade-in-item">
-                                        <p className="text-xs font-medium text-violet-400 mb-1.5">
+                                    <div className="!bg-[#FF5000]/8 rounded-2xl p-4 fade-in-item">
+                                        <p className="text-xs font-medium text-[#FF5000] mb-1.5">
                                             Feedback
                                         </p>
                                         <p className="text-sm text-gray-300">{item?.feedback}</p>

@@ -47,7 +47,7 @@ export default function RecordPanel({
                 disabled={isSubmittingAnswer}
                 className={`flex items-center justify-center gap-2 rounded-full py-3.5 font-medium text-[15px] transition-colors ${isRecording
                     ? "bg-white/10 text-white hover:bg-white/15"
-                    : "bg-violet-600 text-white hover:bg-violet-500"
+                    : "bg-[#FF5000] text-white hover:bg-[#FF6A24]"
                     }`}
             >
                 <Mic size={17} />
@@ -62,7 +62,7 @@ export default function RecordPanel({
                     {Array.from({ length: 40 }).map((_, i) => (
                         <div
                             key={i}
-                            className={`flex-1 rounded-full transition-all duration-300 ${isRecording ? "bg-violet-500" : "bg-white/10"
+                            className={`flex-1 rounded-full transition-all duration-300 ${isRecording ? "bg-[#FF5000]" : "bg-white/10"
                                 }`}
                             style={{
                                 height: isRecording

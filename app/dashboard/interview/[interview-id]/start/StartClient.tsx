@@ -76,57 +76,6 @@ export default function StartClient() {
         };
     }, [isRecording]);
 
-    const formatTime = (s: number) => {
-        const m = Math.floor(s / 60).toString().padStart(2, "0");
-        const sec = (s % 60).toString().padStart(2, "0");
-        return `${m}:${sec}`;
-    };
-
-    const handleQuestionChange = (i: number) => {
-        if (isRecording) stopSpeechToText();
-        setActiveQ(i);
-        setSeconds(0);
-    };
-
-    const handlePrevious = () => {
-        if (isRecording) stopSpeechToText();
-        setActiveQ((i) => Math.max(i - 1, 0));
-        setSeconds(0);
-    };
-
-    const handleSkip = () => {
-        setUserAnswer('');
-        setSeconds(0);
-        if (isRecording) stopSpeechToText();
-        setActiveQ((i) => Math.min(i + 1, interviewQuestionAnswers.length - 1));
-    };
-
-    if (loading || isEndingInterview) {
-        return <GlobalLoader />;
-    }
-
-    const handleEndInterview = async () => {
-        setIsEndingInterview(true);
-
-        try {
-            if (isRecording) {
-                stopSpeechToText();
-            }
-
-            disableCamera();
-            await generateFeedbackAction(interviewId);
-            await updateInterviewStatusAction({
-                mockId: interviewId,
-                status: "completed",
-            });
-            router.push(`/dashboard/interview/${interviewId}/feedback`);
-        } catch (error) {
-            console.error(error);
-            toast.error("Failed to end interview. Please try again.");
-            setIsEndingInterview(false);
-        }
-    };
-
     useEffect(() => {
         const answer = results
             .map((result) => typeof result === "string" ? result : result.transcript)
@@ -179,6 +128,57 @@ export default function StartClient() {
         return () => clearTimeout(timer);
     }, [pendingSubmit, isRecording, userAnswer, interviewId, interviewQuestion, interviewQuestionAnswers, activeQ, savedAnswerIds]);
 
+    const formatTime = (s: number) => {
+        const m = Math.floor(s / 60).toString().padStart(2, "0");
+        const sec = (s % 60).toString().padStart(2, "0");
+        return `${m}:${sec}`;
+    };
+
+    const handleQuestionChange = (i: number) => {
+        if (isRecording) stopSpeechToText();
+        setActiveQ(i);
+        setSeconds(0);
+    };
+
+    const handlePrevious = () => {
+        if (isRecording) stopSpeechToText();
+        setActiveQ((i) => Math.max(i - 1, 0));
+        setSeconds(0);
+    };
+
+    const handleSkip = () => {
+        setUserAnswer('');
+        setSeconds(0);
+        if (isRecording) stopSpeechToText();
+        setActiveQ((i) => Math.min(i + 1, interviewQuestionAnswers.length - 1));
+    };
+
+    if (loading || isEndingInterview) {
+        return <GlobalLoader />;
+    }
+
+    const handleEndInterview = async () => {
+        setIsEndingInterview(true);
+
+        try {
+            if (isRecording) {
+                stopSpeechToText();
+            }
+
+            disableCamera();
+            await generateFeedbackAction(interviewId);
+            await updateInterviewStatusAction({
+                mockId: interviewId,
+                status: "completed",
+            });
+            router.push(`/dashboard/interview/${interviewId}/feedback`);
+        } catch (error) {
+            console.error(error);
+            toast.error("Failed to end interview. Please try again.");
+            setIsEndingInterview(false);
+        }
+    };
+
     const handleRecord = () => {
         if (isRecording) {
             stopSpeechToText();
@@ -206,7 +206,7 @@ export default function StartClient() {
                     <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 hidden md:flex">
                         <Circle
                             size={8}
-                            className={isRecording ? "fill-red-500 text-red-500 animate-pulse" : "fill-gray-600 text-gray-600"}
+                            className={isRecording ? "fill-[#FF5000] text-[#FF5000] animate-pulse" : "fill-gray-600 text-gray-600"}
                         />
                         <span className="text-sm font-medium tabular-nums text-gray-300">{formatTime(seconds)}</span>
                     </div>
@@ -231,7 +231,7 @@ export default function StartClient() {
 
                     {/* Right column — video + record */}
                     <div className="flex flex-col gap-4">
-                        <div className="relative aspect-video rounded-3xl bg-[#111017] border border-white/5 overflow-hidden flex items-center justify-center">
+                        <div className="relative aspect-video rounded-3xl bg-[#040404] border border-white/5 overflow-hidden flex items-center justify-center">
                             {isEnabled ? (
                                 <LiveVideo className="w-full h-full object-cover" />
                             ) : (
@@ -239,7 +239,7 @@ export default function StartClient() {
                                     <WebcamIcon size={64} className="text-white/30" />
                                     <button
                                         onClick={enableCamera}
-                                        className="flex items-center gap-2 bg-violet-600 hover:bg-violet-500 text-white text-sm font-medium px-5 py-2.5 rounded-full transition-colors"
+                                        className="flex items-center gap-2 bg-[#FF5000] hover:bg-[#FF6A24] text-white text-sm font-medium px-5 py-2.5 rounded-full transition-colors"
                                     >
                                         <Video size={16} />
                                         Enable Camera & Mic
@@ -255,7 +255,7 @@ export default function StartClient() {
 
                             {isRecording && (
                                 <div className="absolute top-4 left-4 flex items-center gap-2 bg-black/60 backdrop-blur px-3 py-1.5 rounded-full">
-                                    <Circle size={8} className="fill-red-500 text-red-500 animate-pulse" />
+                                    <Circle size={8} className="fill-[#FF5000] text-[#FF5000] animate-pulse" />
                                     <span className="text-xs font-medium">Recording</span>
                                 </div>
                             )}

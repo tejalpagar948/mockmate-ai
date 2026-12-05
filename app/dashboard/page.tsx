@@ -1,23 +1,31 @@
 // app/dashboard/page.tsx
-import db from "@/utils/db";
-import { mockInterview } from "@/utils/schema";
-import { eq, desc } from "drizzle-orm";
+import { getDashboardData, type DashboardData } from "@/utils/queries";
 import { currentUser } from "@clerk/nextjs/server";
-import { redirect } from "next/navigation";
 import Navbar from '@/components/homepage/sections/navbar';
 import Footer from '@/components/homepage/sections/footer';
 import Dashboard from '@/components/dashboard/sections/dashboard';
 
+const emptyDashboardData: DashboardData = {
+  sessions: [],
+  sessionStats: {},
+  overall: {
+    totalSessions: 0,
+    completedSessions: 0,
+    totalQuestions: 0,
+    answeredCount: 0,
+    ratedCount: 0,
+    avgRating: null,
+  },
+};
+
 export default async function DashboardPage() {
   const user = await currentUser();
-  let interviewList: typeof mockInterview.$inferSelect[] = [];
+  const email = user?.primaryEmailAddress?.emailAddress ?? "";
+
+  let dashboardData: DashboardData = emptyDashboardData;
 
   try {
-    interviewList = await db
-      .select()
-      .from(mockInterview)
-      .where(eq(mockInterview.createdBy, user?.primaryEmailAddress?.emailAddress ?? ""))
-      .orderBy(desc(mockInterview.id));
+    dashboardData = await getDashboardData(email);
   } catch (error) {
     console.error("Dashboard DB fetch error:", error);
   }
@@ -26,7 +34,11 @@ export default async function DashboardPage() {
     <>
       <Navbar variant="dashboard" />
       <main>
-        <Dashboard interviewList={interviewList} />
+        <Dashboard
+          interviewList={dashboardData.sessions}
+          sessionStats={dashboardData.sessionStats}
+          overallStats={dashboardData.overall}
+        />
       </main>
       <Footer />
     </>

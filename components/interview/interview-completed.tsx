@@ -31,8 +31,8 @@ export default function InterviewCompleted({
         <div className="flex items-center justify-center">
             <div className="rounded-2xl px-8 py-12 flex flex-col items-center text-center gap-6">
                 {/* Success icon */}
-                <div className="w-22 h-22 rounded-full bg-violet-500/10 flex items-center justify-center p-3">
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-b from-violet-500 to-violet-700 flex items-center justify-center">
+                <div className="w-22 h-22 rounded-full bg-[#FF5000]/10 flex items-center justify-center p-3">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-b from-[#FF5000] to-[#FF6A24] flex items-center justify-center">
                         <Check className="w-8 h-8 text-white" strokeWidth={2.5} />
                     </div>
                 </div>
@@ -70,7 +70,7 @@ export default function InterviewCompleted({
                 {/* CTA */}
                 <button
                     onClick={handleViewFeedback}
-                    className="mt-1 bg-gradient-to-b from-violet-500 to-violet-700 text-white px-8 py-3.5 rounded-full text-[15px] font-medium flex items-center gap-2 hover:opacity-90 transition-opacity"
+                    className="mt-1 bg-gradient-to-b from-[#FF5000] to-[#FF6A24] text-white px-8 py-3.5 rounded-full text-[15px] font-medium flex items-center gap-2 hover:opacity-90 transition-opacity"
                 >
                     <FileBarChart2 className="w-[18px] h-[18px]" />
                     View feedback

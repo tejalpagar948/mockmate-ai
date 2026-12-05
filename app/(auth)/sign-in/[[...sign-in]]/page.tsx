@@ -15,13 +15,13 @@ export default async function SignInPage({
   const { fallbackRedirectUrl } = await searchParams;
 
   return (
-    <main className={`relative min-h-dvh flex flex-col items-center justify-center px-4 overflow-hidden bg-[#0e0d14] ${montserrat.variable}`}>
+    <main className={`relative min-h-dvh flex flex-col items-center justify-center px-4 overflow-hidden bg-[#040404] ${montserrat.variable}`}>
       {/* Radial glow */}
       <div
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           background:
-            'radial-gradient(ellipse 80% 60% at 50% 0%, #2a1f5e 0%, #0e0d14 55%)',
+            'radial-gradient(ellipse 80% 60% at 50% 0%, #21160E 0%, #040404 55%)',
         }}
       />
 
@@ -34,24 +34,24 @@ export default async function SignInPage({
           signUpFallbackRedirectUrl={fallbackRedirectUrl}
           appearance={{
             variables: {
-              colorPrimary: '#5f51dc',
-              colorBackground: '#0a0a0a',
+              colorPrimary: '#FF5000',
+              colorBackground: '#040404',
               colorText: '#ffffff',
-              colorInputBackground: '#1a1a1a',
+              colorInputBackground: '#131315',
               colorInputText: '#ffffff',
               fontFamily: 'var(--font-montserrat)',
               borderRadius: '0.5rem',
             },
             elements: {
               footer: 'hidden',
-              card: 'bg-[#0a0a0a] border border-white/5 shadow-2xl shadow-black/90 rounded-[0.5rem]',
+              card: 'bg-[#040404] border border-white/5 shadow-2xl shadow-black/90 rounded-[0.5rem]',
               headerTitle: 'text-white font-bold text-xl tracking-tight font-montserrat',
               headerSubtitle: 'text-white/60 text-sm',
-              formButtonPrimary: 'bg-[#8D0006] hover:bg-[#b30008] text-white rounded-[0.5rem] font-medium py-2 px-4 transition-colors duration-200 cursor-pointer shadow-none border-none',
-              formFieldInput: 'bg-[#1a1a1a] border border-white/10 text-white rounded-[0.5rem] focus:border-[#8D0006] focus:ring-1 focus:ring-[#8D0006] transition-colors duration-150',
+              formButtonPrimary: 'bg-[#FF5000] hover:bg-[#FF6A24] text-white rounded-[0.5rem] font-medium py-2 px-4 transition-colors duration-200 cursor-pointer shadow-none border-none',
+              formFieldInput: 'bg-[#131315] border border-white/10 text-white rounded-[0.5rem] focus:border-[#FF5000] focus:ring-1 focus:ring-[#FF5000] transition-colors duration-150',
               formFieldLabel: 'text-white/70 text-xs font-semibold uppercase tracking-wide',
               identityPreviewText: 'text-white',
-              socialButtonsBlockButton: 'bg-[#1a1a1a] border border-white/10 text-white hover:bg-white/5 rounded-[0.5rem] transition-colors',
+              socialButtonsBlockButton: 'bg-[#131315] border border-white/10 text-white hover:bg-white/5 rounded-[0.5rem] transition-colors',
               dividerLine: 'bg-white/10',
               dividerText: 'text-white/40 text-xs uppercase tracking-wider',
             },
@@ -64,7 +64,7 @@ export default async function SignInPage({
         Don&apos;t have an account?{' '}
         <a
           href="/sign-up"
-          className="text-[#8b7ff0] font-medium hover:text-[#a897f5] transition-colors duration-200">
+          className="text-[#FF5000] font-medium hover:text-[#FF6A24] transition-colors duration-200">
           Sign up
         </a>
       </p> */}

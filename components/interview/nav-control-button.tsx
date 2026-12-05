@@ -25,7 +25,7 @@ export default function NavControlButton({
 
     const variantClasses =
         variant === "end"
-            ? "text-red-400 bg-red-500/10 border border-red-500/20 hover:bg-red-500/20"
+            ? "text-[#FF6A24] bg-[#FF5000]/10 border border-[#FF6A24]/20 hover:bg-[#FF6A24]/20"
             : "text-white/70 bg-white/5 border border-white/10 hover:bg-white/10";
 
     return (

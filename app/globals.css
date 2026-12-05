@@ -1,8 +1,22 @@
 @import 'tailwindcss';
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #040404;
+  --foreground: #ededed;
+
+  /* Brand colors */
+  --brand-primary: #FF5000;
+  --brand-highlight: #FF5101;
+  --brand-bright: #FF5E00;
+  --brand-hover: #FF6A24;
+
+  /* Surface colors */
+  --surface-main: #040404;
+  --surface-pure-black: #000000;
+  --surface-section: #131315;
+  --surface-card: #0E0E10;
+  --surface-image: #070100;
+  --surface-warm: #21160E;
 }
 
 @theme inline {
@@ -12,25 +26,18 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* globals.css */
+/* Clerk auth UI overrides */
 
 .cl-rootBox {
   background: radial-gradient(ellipse 80% 60% at 50% 0%,
-      #2a1f5e 0%,
-      #0e0d14 55%) !important;
+      #21160E 0%,
+      #040404 55%) !important;
 }
 
 .cl-card {
@@ -46,18 +53,18 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #0f0b17;
+  background: #0E0E10;
   border-radius: 999px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #8b5cf6, #6d28d9);
+  background: linear-gradient(180deg, #FF5000, #FF6A24);
   border-radius: 999px;
-  border: 2px solid #0f0b17;
+  border: 2px solid #0E0E10;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #a855f7;
+  background: #FF6A24;
 }
 
 .cl-internal-r93pb5 {

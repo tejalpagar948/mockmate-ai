@@ -20,7 +20,7 @@ export default function Navbar({
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
         {/* Logo */}
         <a href="/" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-600 shadow-lg shadow-violet-600/30">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FF5000] shadow-lg shadow-[#FF5000]/30">
             <Mic className="h-4.5 w-4.5 text-white" strokeWidth={2.5} />
           </span>
 
@@ -55,7 +55,7 @@ export default function Navbar({
 
               <button
                 onClick={openModal}
-                className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-violet-600/30 transition-colors hover:bg-violet-500"
+                className="rounded-xl bg-[#FF5000] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[#FF5000]/30 transition-colors hover:bg-[#FF6A24]"
               >
                 Start free interview
               </button>

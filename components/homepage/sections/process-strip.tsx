@@ -10,13 +10,13 @@ const STEPS = [
 export default function ProcessStrip() {
   return (
     <section className="relative z-10 mx-auto max-w-7xl px-6 py-10 md:py-12 lg:px-8" id='process'>
-      <div className="rounded-3xl border border-white/5 bg-gradient-to-br from-[#15101F] to-[#0E0B17] p-8 sm:p-10">
+      <div className="rounded-3xl border border-white/5 bg-gradient-to-br from-[#21160E] to-[#131315] p-8 sm:p-10">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
           {STEPS.map((step, i) => (
             <div
               key={step.n}
               className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-3">
-              <span className="text-2xl font-bold text-violet-500/40">
+              <span className="text-2xl font-bold text-[#FF5000]/40">
                 {step.n}
               </span>
               <p className="text-sm font-semibold text-white">{step.t}</p>

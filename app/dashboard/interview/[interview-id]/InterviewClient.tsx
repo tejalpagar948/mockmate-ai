@@ -19,7 +19,7 @@ export default function InterviewClient() {
 
   if (!interviewData) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#050408] text-white">
+      <div className="min-h-screen flex items-center justify-center bg-[#040404] text-white">
         <p>Interview not found.</p>
       </div>
     );
@@ -40,12 +40,12 @@ export default function InterviewClient() {
             className="rounded-3xl p-7 border border-white/5"
             style={{
               background:
-                "radial-gradient(120% 100% at 0% 0%, rgba(124,58,237,0.22) 0%, rgba(124,58,237,0.05) 45%, rgba(255,255,255,0.02) 100%)",
+                "radial-gradient(120% 100% at 0% 0%, rgba(255,80,0,0.15) 0%, rgba(255,80,0,0.04) 45%, rgba(255,255,255,0.02) 100%)",
             }}
           >
             <div className="flex flex-col gap-7">
               <div>
-                <span className="flex items-center gap-2 text-sm font-semibold tracking-wide text-violet-400 uppercase mb-2">
+                <span className="flex items-center gap-2 text-sm font-semibold tracking-wide text-[#FF5000] uppercase mb-2">
                   <Briefcase size={16} />
                   Job Role / Position
                 </span>
@@ -53,7 +53,7 @@ export default function InterviewClient() {
               </div>
 
               <div>
-                <span className="flex items-center gap-2 text-sm font-semibold tracking-wide text-violet-400 uppercase mb-2">
+                <span className="flex items-center gap-2 text-sm font-semibold tracking-wide text-[#FF5000] uppercase mb-2">
                   <FileText size={16} />
                   Job Description / Tech Stack
                 </span>
@@ -61,7 +61,7 @@ export default function InterviewClient() {
               </div>
 
               <div>
-                <span className="flex items-center gap-2 text-sm font-semibold tracking-wide text-violet-400 uppercase mb-2">
+                <span className="flex items-center gap-2 text-sm font-semibold tracking-wide text-[#FF5000] uppercase mb-2">
                   <Clock size={16} />
                   Years of Experience
                 </span>
@@ -70,12 +70,12 @@ export default function InterviewClient() {
             </div>
           </div>
 
-          <div className="bg-emerald-500/[0.06] border border-emerald-500/15 rounded-2xl p-5 flex gap-3">
-            <div className="w-6 h-6 rounded-full bg-emerald-500/15 flex items-center justify-center shrink-0 mt-0.5">
-              <ShieldCheck size={13} className="text-emerald-400" />
+          <div className="bg-[#FF5000]/[0.06] border border-[#FF5000]/15 rounded-2xl p-5 flex gap-3">
+            <div className="w-6 h-6 rounded-full bg-[#FF5000]/15 flex items-center justify-center shrink-0 mt-0.5">
+              <ShieldCheck size={13} className="text-[#FF6A24]" />
             </div>
             <div className="text-sm text-gray-300 leading-relaxed">
-              <span className="font-semibold text-emerald-400">Information: </span>
+              <span className="font-semibold text-[#FF6A24]">Information: </span>
               Enable your video, webcam, and microphone to start your AI-generated mock
               interview. It has 5 questions you can answer, and at the end you'll get a
               report based on your answers.
@@ -89,7 +89,7 @@ export default function InterviewClient() {
 
         {/* Right column — camera */}
         <div className="flex flex-col gap-4">
-          <div className="relative aspect-video rounded-3xl bg-[#111017] border border-white/5 overflow-hidden flex items-center justify-center">
+          <div className="relative aspect-video rounded-3xl bg-[#070100] border border-white/5 overflow-hidden flex items-center justify-center">
             {isEnabled ? (
               <LiveVideo className="w-full h-full object-cover" />
             ) : (
@@ -97,7 +97,7 @@ export default function InterviewClient() {
                 <WebcamIcon size={64} className="text-white/30" />
                 <button
                   onClick={enableCamera}
-                  className="flex items-center gap-2 bg-violet-600 hover:bg-violet-500 text-white text-sm font-medium px-5 py-2.5 rounded-full transition-colors"
+                  className="flex items-center gap-2 bg-[#FF5000] hover:bg-[#FF6A24] text-white text-sm font-medium px-5 py-2.5 rounded-full transition-colors"
                 >
                   <Video size={16} />
                   Enable Camera & Mic
@@ -116,7 +116,7 @@ export default function InterviewClient() {
           {isReady && (
             <Link
               href={`/dashboard/interview/${interviewId}/start`}
-              className="flex items-center justify-center gap-2 rounded-full py-3.5 font-medium text-[15px] bg-violet-600 text-white hover:bg-violet-500 transition-colors"
+              className="flex items-center justify-center gap-2 rounded-full py-3.5 font-medium text-[15px] bg-[#FF5000] text-white hover:bg-[#FF6A24] transition-colors"
             >
               Start Interview
               <ArrowRight size={16} />

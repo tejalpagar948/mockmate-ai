@@ -41,11 +41,11 @@ export default function QuestionCard({ question, onSkip, userAnswer, interimResu
                 className="relative rounded-3xl p-7 border border-white/5 overflow-hidden"
                 style={{
                     background:
-                        "radial-gradient(120% 100% at 0% 0%, rgba(124,58,237,0.22) 0%, rgba(124,58,237,0.05) 45%, rgba(255,255,255,0.02) 100%)",
+                        "radial-gradient(120% 100% at 0% 0%, rgba(255,80,0,0.15) 0%, rgba(255,80,0,0.04) 45%, rgba(255,255,255,0.02) 100%)",
                 }}
             >
                 <div className="flex items-start justify-between gap-4 mb-5">
-                    <span className="text-xs font-semibold tracking-wide text-violet-400 uppercase">AI Interviewer</span>
+                    <span className="text-xs font-semibold tracking-wide text-[#FF5000] uppercase">AI Interviewer</span>
                     <button className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center shrink-0 transition-colors" onClick={() => textToSpeech(question)}>
                         <Volume2 size={15} className="text-gray-300" />
                     </button>
@@ -55,12 +55,12 @@ export default function QuestionCard({ question, onSkip, userAnswer, interimResu
                 </p>
             </div>
 
-            <div className="bg-emerald-500/[0.06] border border-emerald-500/15 rounded-2xl p-5 flex gap-3">
-                <div className="w-6 h-6 rounded-full bg-emerald-500/15 flex items-center justify-center shrink-0 mt-0.5">
-                    <Check size={13} className="text-emerald-400" />
+            <div className="bg-[#FF5000]/[0.06] border border-[#FF5000]/15 rounded-2xl p-5 flex gap-3">
+                <div className="w-6 h-6 rounded-full bg-[#FF5000]/15 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check size={13} className="text-[#FF6A24]" />
                 </div>
                 <p className="text-sm text-gray-300 leading-relaxed">
-                    <span className="font-semibold text-emerald-400">Use STAR: </span>
+                    <span className="font-semibold text-[#FF6A24]">Use STAR: </span>
                     set up the Situation, your Task, the Action you took, and the Result. Tap Record Answer when ready.
                 </p>
             </div>

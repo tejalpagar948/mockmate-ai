@@ -12,7 +12,7 @@ export default function FaqSection() {
       id="faq"
       className="relative z-10 mx-auto max-w-3xl px-6 py-12 md:py-16 lg:px-8">
       <div className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-wider text-violet-400">
+        <p className="text-sm font-semibold uppercase tracking-wider text-[#FF5000]">
           FAQ
         </p>
         <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
