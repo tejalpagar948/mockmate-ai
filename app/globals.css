@@ -129,6 +129,23 @@ body {
   background: #FF8A5C;
 }
 
+/* Email/password placeholders were too dark on the charcoal inputs. */
+.cl-formFieldInput::placeholder {
+  color: rgba(245, 242, 235, 0.8) !important;
+  -webkit-text-fill-color: rgba(245, 242, 235, 0.8) !important;
+  opacity: 1 !important;
+}
+
+/* Clerk's "Last used" badge on social buttons rendered as an unreadable
+   dark patch — show it as a small accent pill instead. */
+.cl-lastAuthenticationStrategyBadge {
+  background: #FF6B35 !important;
+  color: #171717 !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+
 .cl-internal-r93pb5 {
   display: none !important;
 }

@@ -48,8 +48,9 @@ export default async function SignInPage({
               headerTitle: 'font-display text-warm-white font-bold text-xl',
               headerSubtitle: 'text-stone-muted text-sm',
               formButtonPrimary: 'bg-accent hover:opacity-90 text-charcoal rounded-md font-semibold py-2 px-4 transition-opacity cursor-pointer shadow-none border-none',
-              formFieldInput: 'bg-charcoal border border-charcoal-line text-warm-white rounded-md focus:border-accent focus:ring-1 focus:ring-accent transition-colors duration-150',
-              formFieldLabel: 'font-plex text-stone-muted text-[11px] font-semibold uppercase tracking-wide',
+              formFieldInput: 'bg-charcoal border border-charcoal-line text-warm-white placeholder:!text-warm-white/80 rounded-md focus:border-accent focus:ring-1 focus:ring-accent transition-colors duration-150',
+              // Labels hidden visually (placeholders carry the hint) but kept for screen readers.
+              formFieldLabel: 'sr-only',
               identityPreviewText: 'text-warm-white',
               socialButtonsBlockButton: 'bg-charcoal-elevated border border-charcoal-line text-warm-white hover:border-stone-muted rounded-md transition-colors',
               dividerLine: 'bg-charcoal-line',
