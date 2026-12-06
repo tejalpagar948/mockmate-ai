@@ -1,48 +1,62 @@
 'use client';
 
 import { useState } from 'react';
-import { Play, ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Mic } from 'lucide-react';
 import DemoCard from '../elements/democard';
 import type { DemoTab } from '../utils/types';
 import { useInterviewModal } from '@/app/context/interview-modal-context';
 
 export default function HeroSection() {
-  // ← no props
   const [activeTab, setActiveTab] = useState<DemoTab>('behavioral');
   const { openModal } = useInterviewModal();
 
   return (
-    <section className="relative z-10 mx-auto max-w-7xl px-6 pt-12 pb-16 md:pt-16 md:pb-20 lg:px-8 lg:pt-24">
-      <div className="grid items-center gap-10 md:gap-14 lg:grid-cols-2 lg:gap-10">
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[#FF6A24]">
-            <Sparkles className="h-3.5 w-3.5" />
-            Practice every round, before it counts
+    <section className="relative overflow-hidden border-b border-charcoal-line bg-charcoal pt-12 pb-20 text-warm-white">
+      {/* Soft accent glow in place of the design's photographic backdrop */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_80%_0%,rgba(255,107,53,0.10),transparent_70%)]"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto flex max-w-7xl flex-col gap-8 px-6">
+        {/* Asymmetric headline + supporting action row */}
+        <div className="grid grid-cols-1 items-end gap-6 pt-4 lg:grid-cols-12">
+          <div className="flex flex-col gap-4 lg:col-span-7">
+            <div className="inline-flex items-center gap-2 self-start">
+              <span className="h-px w-6 bg-accent" aria-hidden="true" />
+              <span className="font-plex text-label-sm font-semibold uppercase text-accent">
+                AI Interview Studio · 24/7 Voice
+              </span>
+            </div>
+
+            <h1 className="text-balance font-display text-display-sm font-bold text-warm-white lg:text-display-lg">
+              Think clearly.
+              <br />
+              Speak <span className="text-accent">confidently.</span>
+            </h1>
           </div>
 
-          <h1 className="mt-6 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Your AI interviewer,
-            <span className="block text-[#FF5000]">ready 24/7.</span>
-          </h1>
+          <div className="flex flex-col gap-4 lg:col-span-5 lg:pb-1">
+            <p className="max-w-prose text-pretty text-body-lg text-stone-muted">
+              Practice real interviews with an AI interviewer that listens,
+              challenges, and helps you improve.
+            </p>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
-            Pick a question type on the right and see how Mock Mate AI responds
-            — then run the real thing with full voice, scoring, and feedback.
-          </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <button
-              onClick={openModal}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF5000] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#FF5000]/30 transition-colors hover:bg-[#FF6A24]">
-              <Play className="h-4 w-4 fill-current" />
-              Start your first interview
-            </button>
-            <a
-              href="#faq"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/10">
-              Common questions
-              <ArrowRight className="h-4 w-4" />
-            </a>
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={openModal}
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-accent px-6 py-3 text-label-lg font-semibold text-charcoal transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal">
+                <Mic className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                Start Free Interview
+              </button>
+              <a
+                href="#faq"
+                className="inline-flex items-center justify-center gap-1 rounded-md border border-charcoal-line px-4 py-3 text-label-lg font-semibold text-warm-white transition-colors duration-150 hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                Common questions
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
 

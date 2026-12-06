@@ -1,18 +1,39 @@
 import { Mic } from 'lucide-react';
 
-export default function Footer() {
-  return (
-    <footer className="relative z-10 border-t border-white/5">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row lg:px-8">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#FF5000]">
-            <Mic className="h-3.5 w-3.5 text-white" />
-          </span>
-          <span className="text-sm font-semibold text-white">Mock Mate AI</span>
+type FooterProps = {
+  // "landing" is the homepage footer (logo mark + name); "default" is the
+  // compact mono footer used on dashboard / feedback / app pages.
+  variant?: 'default' | 'landing';
+};
+
+export default function Footer({ variant = 'default' }: FooterProps) {
+  const year = new Date().getFullYear();
+
+  if (variant === 'landing') {
+    return (
+      <footer className="relative border-t border-charcoal-line bg-charcoal py-6 text-warm-white">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-accent text-charcoal">
+              <Mic className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+            </span>
+            <span className="font-display text-label-lg font-semibold text-warm-white">
+              Mock Mate AI
+            </span>
+          </div>
+          <p className="text-body-sm text-stone-muted">
+            © {year} Mock Mate AI. All rights reserved.
+          </p>
         </div>
-        <p className="text-xs text-slate-500">
-          © {new Date().getFullYear()} Mock Mate AI. All rights reserved.
-        </p>
+      </footer>
+    );
+  }
+
+  return (
+    <footer className="mt-auto border-t border-charcoal-line bg-charcoal py-6 text-warm-white/75">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 font-plex text-label-sm font-semibold sm:flex-row">
+        <span className="text-warm-white">MOCK MATE AI</span>
+        <span>© {year} Mock Mate AI. All rights reserved.</span>
       </div>
     </footer>
   );

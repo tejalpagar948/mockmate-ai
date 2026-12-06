@@ -4,23 +4,24 @@ interface ScoreRingProps {
   score: number | null;
   max?: number;
   size?: number;
+  strokeWidth?: number;
 }
 
-export function ScoreRing({ score, max = 100, size = 80 }: ScoreRingProps) {
-  const r = size / 2 - 6;
+/** Progress ring for dark (charcoal) surfaces. */
+export function ScoreRing({ score, max = 100, size = 80, strokeWidth = 5 }: ScoreRingProps) {
+  const r = size / 2 - strokeWidth;
   const circ = 2 * Math.PI * r;
-  const fill = score !== null ? (score / max) * circ : 0;
-  const color = score !== null ? '#FF5101' : '#6b6b70';
+  const fill = score !== null ? Math.max(0, Math.min(1, score / max)) * circ : 0;
 
   return (
-    <svg width={size} height={size} className="rotate-[-90deg]">
+    <svg width={size} height={size} className="-rotate-90" aria-hidden="true">
       <circle
         cx={size / 2}
         cy={size / 2}
         r={r}
         fill="none"
-        stroke="#ffffff12"
-        strokeWidth="6"
+        className="stroke-charcoal-line"
+        strokeWidth={strokeWidth}
       />
       {score !== null && (
         <circle
@@ -28,8 +29,8 @@ export function ScoreRing({ score, max = 100, size = 80 }: ScoreRingProps) {
           cy={size / 2}
           r={r}
           fill="none"
-          stroke={color}
-          strokeWidth="6"
+          className="stroke-accent"
+          strokeWidth={strokeWidth}
           strokeDasharray={`${fill} ${circ}`}
           strokeLinecap="round"
         />

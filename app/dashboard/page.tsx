@@ -33,7 +33,7 @@ export default async function DashboardPage() {
   return (
     <>
       <Navbar variant="dashboard" />
-      <main>
+      <main className="flex-1">
         <Dashboard
           interviewList={dashboardData.sessions}
           sessionStats={dashboardData.sessionStats}

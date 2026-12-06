@@ -1,11 +1,6 @@
 import { SignUp } from '@clerk/nextjs';
-import { Montserrat } from 'next/font/google';
-import { Stars } from '@/components/common/stars';
-
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  variable: '--font-montserrat',
-});
+import Link from 'next/link';
+import { AudioLines } from 'lucide-react';
 
 export default async function SignUpPage({
   searchParams,
@@ -15,17 +10,21 @@ export default async function SignUpPage({
   const { fallbackRedirectUrl } = await searchParams;
 
   return (
-    <main className={`relative min-h-dvh flex flex-col items-center justify-center px-4 overflow-hidden bg-[#040404] ${montserrat.variable}`}>
-      {/* Radial glow */}
+    <main className="relative flex min-h-dvh flex-1 flex-col items-center justify-center gap-6 overflow-hidden bg-charcoal px-4 py-10">
+      {/* Soft accent glow, as in the studio hero */}
       <div
-        className="pointer-events-none fixed inset-0 z-0"
-        style={{
-          background:
-            'radial-gradient(ellipse 80% 60% at 50% 0%, #21160E 0%, #040404 55%)',
-        }}
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(255,107,53,0.10),transparent_70%)]"
+        aria-hidden="true"
       />
 
-      <Stars />
+      <Link
+        href="/"
+        className="relative z-10 flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <span className="flex h-8 w-8 items-center justify-center rounded-md border border-accent/60 bg-charcoal-elevated text-accent">
+          <AudioLines className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+        </span>
+        <span className="font-display text-title-md font-semibold text-warm-white">Mock Mate AI</span>
+      </Link>
 
       {/* Clerk card */}
       <div className="relative z-10">
@@ -34,26 +33,27 @@ export default async function SignUpPage({
           signInFallbackRedirectUrl={fallbackRedirectUrl}
           appearance={{
             variables: {
-              colorPrimary: '#FF5000',
-              colorBackground: '#040404',
-              colorText: '#ffffff',
-              colorInputBackground: '#131315',
-              colorInputText: '#ffffff',
-              fontFamily: 'var(--font-montserrat)',
-              borderRadius: '0.5rem',
+              colorPrimary: '#FF6B35',
+              colorBackground: '#202020',
+              colorText: '#F5F2EB',
+              colorTextSecondary: '#A8A29E',
+              colorInputBackground: '#171717',
+              colorInputText: '#F5F2EB',
+              fontFamily: 'var(--font-plus-jakarta)',
+              borderRadius: '0.375rem',
             },
             elements: {
               footer: 'hidden',
-              card: 'bg-[#040404] border border-white/5 shadow-2xl shadow-black/90 rounded-[0.5rem]',
-              headerTitle: 'text-white font-bold text-xl tracking-tight font-montserrat',
-              headerSubtitle: 'text-white/60 text-sm',
-              formButtonPrimary: 'bg-[#FF5000] hover:bg-[#FF6A24] text-white rounded-[0.5rem] font-medium py-2 px-4 transition-colors duration-200 cursor-pointer shadow-none border-none',
-              formFieldInput: 'bg-[#131315] border border-white/10 text-white rounded-[0.5rem] focus:border-[#FF5000] focus:ring-1 focus:ring-[#FF5000] transition-colors duration-150',
-              formFieldLabel: 'text-white/70 text-xs font-semibold uppercase tracking-wide',
-              identityPreviewText: 'text-white',
-              socialButtonsBlockButton: 'bg-[#131315] border border-white/10 text-white hover:bg-white/5 rounded-[0.5rem] transition-colors',
-              dividerLine: 'bg-white/10',
-              dividerText: 'text-white/40 text-xs uppercase tracking-wider',
+              card: 'bg-charcoal-surface border border-charcoal-line shadow-2xl shadow-black/50 rounded-2xl',
+              headerTitle: 'font-display text-warm-white font-bold text-xl',
+              headerSubtitle: 'text-stone-muted text-sm',
+              formButtonPrimary: 'bg-accent hover:opacity-90 text-charcoal rounded-md font-semibold py-2 px-4 transition-opacity cursor-pointer shadow-none border-none',
+              formFieldInput: 'bg-charcoal border border-charcoal-line text-warm-white rounded-md focus:border-accent focus:ring-1 focus:ring-accent transition-colors duration-150',
+              formFieldLabel: 'font-plex text-stone-muted text-[11px] font-semibold uppercase tracking-wide',
+              identityPreviewText: 'text-warm-white',
+              socialButtonsBlockButton: 'bg-charcoal-elevated border border-charcoal-line text-warm-white hover:border-stone-muted rounded-md transition-colors',
+              dividerLine: 'bg-charcoal-line',
+              dividerText: 'font-plex text-stone-muted text-[11px] uppercase tracking-wider',
             },
           }}
         />

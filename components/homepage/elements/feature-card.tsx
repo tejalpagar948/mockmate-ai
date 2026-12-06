@@ -2,27 +2,16 @@ import type { BentoFeature } from '../utils/types';
 
 type FeatureCardProps = BentoFeature;
 
-export default function FeatureCard({
-  icon: Icon,
-  title,
-  desc,
-  big,
-}: FeatureCardProps) {
+export default function FeatureCard({ icon: Icon, title, desc }: FeatureCardProps) {
   return (
-    <div
-      className={`group rounded-2xl border border-white/5 bg-[#0E0E10] p-6 transition-colors hover:border-[#FF5000]/30 hover:bg-[#131315] ${
-        big ? 'sm:row-span-1 sm:p-8' : ''
-      }`}>
-      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FF5000]/15 text-[#FF6A24] transition-colors group-hover:bg-[#FF5000]/25">
-        <Icon className="h-5 w-5" />
+    <article className="flex h-full flex-col gap-4 rounded-2xl border border-warm-line bg-warm-card p-8">
+      <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
+        <Icon className="h-5 w-5" aria-hidden="true" />
       </span>
-      <h3
-        className={`mt-4 font-semibold text-white ${
-          big ? 'text-lg' : 'text-base'
-        }`}>
-        {title}
-      </h3>
-      <p className="mt-2 text-sm leading-relaxed text-slate-400">{desc}</p>
-    </div>
+      <div className="flex flex-col gap-1">
+        <h3 className="text-title-lg font-semibold text-charcoal">{title}</h3>
+        <p className="text-pretty text-body-md text-warm-muted">{desc}</p>
+      </div>
+    </article>
   );
 }

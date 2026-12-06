@@ -4,13 +4,15 @@ export interface DemoContent {
   question: string;
   answerStart: string;
   tip: string;
+  tags: [string, string];
+  status: string;
+  waveform: number[];
 }
 
 export interface BentoFeature {
   icon: React.ElementType;
   title: string;
   desc: string;
-  big?: boolean;
 }
 
 export interface FaqItem {

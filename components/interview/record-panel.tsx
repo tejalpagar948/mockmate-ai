@@ -43,26 +43,30 @@ export default function RecordPanel({
     return (
         <>
             <button
+                type="button"
                 onClick={onRecord}
                 disabled={isSubmittingAnswer}
-                className={`flex items-center justify-center gap-2 rounded-full py-3.5 font-medium text-[15px] transition-colors ${isRecording
-                    ? "bg-white/10 text-white hover:bg-white/15"
-                    : "bg-[#FF5000] text-white hover:bg-[#FF6A24]"
+                className={`flex items-center justify-center gap-2 rounded-xl py-3.5 text-label-lg font-semibold transition-colors disabled:cursor-wait disabled:opacity-70 ${isRecording
+                    ? "border border-accent bg-charcoal-elevated text-warm-white hover:bg-charcoal"
+                    : "bg-accent text-charcoal hover:bg-charcoal hover:text-warm-white"
                     }`}
             >
-                <Mic size={17} />
+                <Mic size={17} aria-hidden="true" />
                 {buttonLabel}
             </button>
 
-            <div className="bg-white/[0.03] border border-white/5 rounded-2xl p-5">
-                <p className="text-xs text-gray-500 mb-3">
-                    {isRecording ? "Listening…" : "Your answer will appear here"}
-                </p>
-                <div className="flex items-center gap-1 h-8">
+            <div className="rounded-2xl border border-charcoal-line bg-charcoal p-5">
+                <div className="mb-3 flex items-center gap-2">
+                    <span className={`h-2 w-2 rounded-full ${isRecording ? "animate-pulse bg-accent" : "bg-charcoal-line"}`} aria-hidden="true" />
+                    <p className={`font-plex text-label-sm font-semibold uppercase ${isRecording ? "text-accent" : "text-stone-muted"}`}>
+                        {isRecording ? "Listening · Live voice stream" : "Your answer will appear here"}
+                    </p>
+                </div>
+                <div className="flex h-8 items-center gap-1" aria-hidden="true">
                     {Array.from({ length: 40 }).map((_, i) => (
                         <div
                             key={i}
-                            className={`flex-1 rounded-full transition-all duration-300 ${isRecording ? "bg-[#FF5000]" : "bg-white/10"
+                            className={`flex-1 rounded-sm transition-all duration-300 ${isRecording ? "bg-accent" : "bg-charcoal-line"
                                 }`}
                             style={{
                                 height: isRecording

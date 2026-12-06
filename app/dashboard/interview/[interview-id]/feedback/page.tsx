@@ -3,6 +3,7 @@ import Navbar from '@/components/homepage/sections/navbar';
 import Footer from '@/components/homepage/sections/footer';
 import FeedbackContent from "./feedback-content";
 import { getFeedback } from "@/utils/queries";
+import InterviewModalClient from '@/components/homepage/modal/interview-modal-client';
 
 export default async function FeedbackPage({
     params,
@@ -25,10 +26,12 @@ export default async function FeedbackPage({
     return (
         <>
             <Navbar variant="dashboard" />
-            <main>
+            <main className="flex-1">
                 <FeedbackContent feedbackList={feedbackList || []} />
             </main>
             <Footer />
+            {/* "Practice again" opens the shared new-interview modal */}
+            <InterviewModalClient />
         </>
     );
 }

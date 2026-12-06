@@ -28,21 +28,20 @@ export default function InterviewCompleted({
     };
 
     return (
-        <div className="flex items-center justify-center">
-            <div className="rounded-2xl px-8 py-12 flex flex-col items-center text-center gap-6">
+        <div className="flex flex-1 items-center justify-center px-6 py-12">
+            <div className="flex w-full max-w-lg flex-col items-center gap-6 rounded-2xl border border-warm-line bg-warm-card px-8 py-12 text-center">
                 {/* Success icon */}
-                <div className="w-22 h-22 rounded-full bg-[#FF5000]/10 flex items-center justify-center p-3">
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-b from-[#FF5000] to-[#FF6A24] flex items-center justify-center">
-                        <Check className="w-8 h-8 text-white" strokeWidth={2.5} />
-                    </div>
+                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-success-soft text-success-ink">
+                    <Check className="h-8 w-8" strokeWidth={2.5} aria-hidden="true" />
                 </div>
 
                 {/* Heading */}
                 <div>
-                    <h1 className="text-white text-2xl font-medium mb-2">
+                    <span className="font-plex text-label-sm font-semibold uppercase text-success">Interview complete</span>
+                    <h1 className="mt-1 mb-2 font-display text-headline-md font-bold text-charcoal">
                         Interview completed
                     </h1>
-                    <p className="text-gray-400 text-sm leading-relaxed max-w-sm mx-auto">
+                    <p className="mx-auto max-w-sm text-body-md text-warm-muted">
                         Great job! You answered all {totalQuestions} questions. Your
                         responses are being analyzed to generate a detailed performance
                         report.
@@ -50,33 +49,34 @@ export default function InterviewCompleted({
                 </div>
 
                 {/* Summary strip */}
-                <div className="w-full max-w-sm bg-white/[0.03] border border-white/[0.08] rounded-xl px-5 py-4 flex justify-between">
+                <div className="flex w-full justify-between gap-4 rounded-xl border border-warm-line bg-warm-white px-5 py-4">
                     <div className="text-left">
-                        <p className="text-gray-500 text-xs mb-1">Role</p>
-                        <p className="text-white text-sm font-medium">{displayRole}</p>
+                        <p className="mb-1 font-plex text-label-sm font-semibold uppercase text-warm-muted">Role</p>
+                        <p className="text-label-lg font-semibold text-charcoal">{displayRole}</p>
                     </div>
                     <div className="text-left">
-                        <p className="text-gray-500 text-xs mb-1">Questions</p>
-                        <p className="text-white text-sm font-medium">
+                        <p className="mb-1 font-plex text-label-sm font-semibold uppercase text-warm-muted">Questions</p>
+                        <p className="text-label-lg font-semibold text-charcoal">
                             {totalQuestions} of {totalQuestions}
                         </p>
                     </div>
                     <div className="text-left">
-                        <p className="text-gray-500 text-xs mb-1">Duration</p>
-                        <p className="text-white text-sm font-medium">{duration}</p>
+                        <p className="mb-1 font-plex text-label-sm font-semibold uppercase text-warm-muted">Duration</p>
+                        <p className="text-label-lg font-semibold text-charcoal">{duration}</p>
                     </div>
                 </div>
 
                 {/* CTA */}
                 <button
                     onClick={handleViewFeedback}
-                    className="mt-1 bg-gradient-to-b from-[#FF5000] to-[#FF6A24] text-white px-8 py-3.5 rounded-full text-[15px] font-medium flex items-center gap-2 hover:opacity-90 transition-opacity"
+                    type="button"
+                    className="mt-1 inline-flex items-center gap-2 rounded-xl bg-accent px-8 py-3.5 text-label-lg font-semibold text-charcoal transition-colors hover:bg-charcoal hover:text-warm-white"
                 >
-                    <FileBarChart2 className="w-[18px] h-[18px]" />
+                    <FileBarChart2 className="h-[18px] w-[18px]" aria-hidden="true" />
                     View feedback
                 </button>
 
-                <p className="text-gray-600 text-xs -mt-1">
+                <p className="-mt-1 text-body-sm text-warm-muted">
                     Your feedback report will be ready in a few seconds.
                 </p>
             </div>

@@ -15,6 +15,7 @@ interface Tile {
   value: string;
   hint: string;
   bar: number | null;
+  accent: boolean;
 }
 
 export function StatTiles({ stats, latestSessionDate }: StatTilesProps) {
@@ -41,6 +42,7 @@ export function StatTiles({ stats, latestSessionDate }: StatTilesProps) {
           ? `out of 10 · ${ratedCount} rated answer${ratedCount === 1 ? '' : 's'}`
           : 'no rated answers yet',
       bar: avgRating !== null ? (avgRating / 10) * 100 : null,
+      accent: true,
     },
     {
       label: 'Completed sessions',
@@ -50,47 +52,51 @@ export function StatTiles({ stats, latestSessionDate }: StatTilesProps) {
           ? `${totalSessions - completedSessions} in progress`
           : 'no sessions yet',
       bar: completionPct,
+      accent: false,
     },
     {
       label: 'Questions answered',
       value: `${answeredCount}/${totalQuestions}`,
       hint: totalSessions > 0 ? 'across all sessions' : 'no sessions yet',
       bar: answeredPct,
+      accent: false,
     },
     {
       label: 'Latest practice',
       value: latestSessionDate ? formatRelativeDate(latestSessionDate) : 'Never',
       hint: latestSessionDate ? 'most recent session' : 'start a session',
-      bar: null,
+      bar: latestSessionDate ? 100 : null,
+      accent: true,
     },
   ];
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <section aria-label="Key metrics" className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {tiles.map((tile) => (
-        <div
+        <article
           key={tile.label}
-          className="bg-[#0E0E10] bg-gradient-to-br from-[#FF5000]/8 to-[#FF5000]/0 border border-white/[0.07] rounded-xl p-4">
-          <p className="text-white/40 text-[11px] font-medium uppercase tracking-wider mb-2">
-            {tile.label}
-          </p>
-          <p
-            className="text-xl font-semibold text-white mb-0.5"
-            suppressHydrationWarning>
-            {tile.value}
-          </p>
-          <p
-            className="text-[11px] text-white/30 mb-3"
-            suppressHydrationWarning>
-            {tile.hint}
-          </p>
-          {tile.bar !== null ? (
-            <MiniBar value={tile.bar} />
-          ) : (
-            <div className="w-full bg-white/5 rounded-full h-1.5 mt-1" />
-          )}
-        </div>
+          className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-warm-line bg-warm-card p-6">
+          <header className="flex flex-col gap-1">
+            <span
+              className={`font-plex text-label-sm font-semibold uppercase ${
+                tile.accent ? 'text-accent-deep' : 'text-warm-muted'
+              }`}>
+              {tile.label}
+            </span>
+            <p
+              className="font-display text-headline-sm font-semibold tabular-nums text-charcoal sm:text-[24px] sm:leading-[30px]"
+              suppressHydrationWarning>
+              {tile.value}
+            </p>
+          </header>
+          <div className="flex flex-col gap-2">
+            <p className="text-body-sm tabular-nums text-warm-muted" suppressHydrationWarning>
+              {tile.hint}
+            </p>
+            <MiniBar value={tile.bar ?? 0} tone={tile.accent ? 'accent' : 'ink'} />
+          </div>
+        </article>
       ))}
-    </div>
+    </section>
   );
 }

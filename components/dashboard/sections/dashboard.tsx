@@ -10,7 +10,7 @@ import { RightRail } from './rightrail';
 import { EmptyState } from './emptystate';
 import { useInterviewModal } from '@/app/context/interview-modal-context';
 import { useUser } from '@clerk/nextjs';
-import { Briefcase, Sparkles, ArrowRight } from 'lucide-react';
+import { Briefcase, Sparkles, ArrowRight, Mic } from 'lucide-react';
 import type { Interview, SessionStat, OverallStats, Tab } from '../utils/session';
 
 const JobDetailsModal = dynamic(
@@ -23,6 +23,8 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'history', label: 'History' },
   { id: 'skills', label: 'Skills' },
 ];
+
+const SECTION_LABEL = 'font-plex text-label-sm font-semibold uppercase text-warm-muted';
 
 type HistoryFilter = 'all' | 'completed' | 'pending';
 
@@ -68,26 +70,19 @@ export default function Dashboard({
   );
 
   return (
-    <main className="relative">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-64"
-        style={{
-          background:
-            'radial-gradient(60% 100% at 50% 0%, rgba(255,80,0,0.06) 0%, transparent 100%)',
-        }}
+    <div className="flex flex-col">
+      <HeaderStrip
+        userName={displayGreeting}
+        stats={overallStats}
+        latestSessionDate={latestSessionDate}
       />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-6 lg:pt-8 pb-10 space-y-4">
-        <HeaderStrip
-          userName={displayGreeting}
-          stats={overallStats}
-          latestSessionDate={latestSessionDate}
-        />
 
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 py-8">
         {totalSessions > 0 && (
           <StatTiles stats={overallStats} latestSessionDate={latestSessionDate} />
         )}
 
-        <div className="pt-2">
+        <div>
           <TabBar
             tabs={TABS.map((tab) =>
               tab.id === 'history'
@@ -99,11 +94,20 @@ export default function Dashboard({
           />
 
           {activeTab === 'overview' && (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-              <div className="lg:col-span-2 space-y-3 min-w-0">
-                <h2 className="text-xs font-medium text-white/40 uppercase tracking-widest mb-3">
-                  Recent sessions
-                </h2>
+            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+              <div className="flex min-w-0 flex-col gap-4 lg:col-span-8">
+                <div className="flex items-center justify-between gap-4">
+                  <h2 className={SECTION_LABEL}>Recent sessions</h2>
+                  {totalSessions > recentSessions.length && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('history')}
+                      className="inline-flex items-center gap-1 text-label-md font-semibold tabular-nums text-accent-deep hover:underline">
+                      View all {totalSessions} sessions
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
                 {recentSessions.length === 0 ? (
                   <EmptyState
                     icon={<Briefcase size={20} />}
@@ -114,7 +118,7 @@ export default function Dashboard({
                     }
                   />
                 ) : (
-                  <>
+                  <div className="flex flex-col gap-2">
                     {recentSessions.map((inv) => (
                       <InterviewCard
                         key={inv.id}
@@ -122,51 +126,41 @@ export default function Dashboard({
                         stat={sessionStats[inv.mockId]}
                       />
                     ))}
-                    {totalSessions > recentSessions.length && (
-                      <button
-                        onClick={() => setActiveTab('history')}
-                        className="flex items-center gap-1.5 w-fit text-sm text-[#FF6A24] hover:text-[#FF5000] transition-colors px-1 py-2">
-                        View all {totalSessions} sessions
-                        <ArrowRight size={14} />
-                      </button>
-                    )}
-                  </>
+                  </div>
                 )}
               </div>
 
               {recentSessions.length > 0 && (
-                <div className="min-w-0">
-                  <h2 className="hidden lg:block text-xs font-medium text-white/40 uppercase tracking-widest mb-3">
-                    Insights
-                  </h2>
+                <aside className="flex min-w-0 flex-col gap-4 lg:col-span-4">
+                  <h2 className={SECTION_LABEL}>Insights</h2>
                   <RightRail
                     stats={overallStats}
                     sessions={interviewList}
                     sessionStats={sessionStats}
                   />
-                </div>
+                </aside>
               )}
             </div>
           )}
 
           {activeTab === 'history' && (
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-3 mb-1">
-                <h2 className="text-xs font-medium text-white/40 uppercase tracking-widest">
-                  All sessions
-                </h2>
-                <div className="flex gap-1 bg-white/[0.04] border border-white/[0.06] rounded-lg p-0.5">
+            <div className="flex flex-col gap-2">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
+                <h2 className={SECTION_LABEL}>All sessions</h2>
+                <div className="flex gap-1 rounded-xl border border-warm-line bg-warm-stone p-1">
                   {HISTORY_FILTERS.map((filter) => (
                     <button
                       key={filter.id}
+                      type="button"
+                      aria-pressed={historyFilter === filter.id}
                       onClick={() => setHistoryFilter(filter.id)}
-                      className={`px-3 py-1 rounded-md text-xs font-medium transition-all ${
+                      className={`rounded-lg px-3 py-1 text-label-md font-semibold transition-colors ${
                         historyFilter === filter.id
-                          ? 'bg-[#FF5000]/15 text-[#FF6A24]'
-                          : 'text-white/40 hover:text-white/70'
+                          ? 'bg-warm-card text-charcoal shadow-sm'
+                          : 'text-warm-muted hover:text-charcoal'
                       }`}>
                       {filter.label}
-                      <span className="ml-1.5 text-white/30">
+                      <span className="ml-1.5 font-plex tabular-nums text-warm-muted">
                         {historyFilterCounts[filter.id]}
                       </span>
                     </button>
@@ -213,8 +207,9 @@ export default function Dashboard({
               actions={
                 <div className="flex flex-wrap items-center justify-center gap-2">
                   <button
+                    type="button"
                     onClick={() => setActiveTab('history')}
-                    className="border border-white/[0.1] bg-white/[0.04] hover:bg-white/[0.08] transition-colors text-white text-sm font-medium px-4 py-2.5 rounded-xl">
+                    className="rounded-xl border border-warm-line bg-warm-card px-4 py-2.5 text-label-lg font-semibold text-charcoal transition-colors hover:border-charcoal">
                     View history
                   </button>
                   <NewInterviewButton />
@@ -231,7 +226,7 @@ export default function Dashboard({
         onSubmit={handleStartInterview}
         loading={loading}
       />
-    </main>
+    </div>
   );
 }
 
@@ -239,8 +234,10 @@ function NewInterviewButton() {
   const { openModal } = useInterviewModal();
   return (
     <button
+      type="button"
       onClick={openModal}
-      className="bg-[#FF5000] hover:bg-[#FF6A24] transition-colors text-white text-sm font-medium px-5 py-2.5 rounded-xl">
+      className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-label-lg font-semibold text-charcoal transition-colors hover:bg-charcoal hover:text-warm-white">
+      <Mic size={16} aria-hidden="true" />
       New Interview
     </button>
   );

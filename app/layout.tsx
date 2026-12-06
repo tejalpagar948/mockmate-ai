@@ -1,12 +1,6 @@
 import { ClerkProvider } from '@clerk/nextjs';
 import './globals.css';
-import { Sora } from "next/font/google";
-import StarField from '@/components/homepage/utils/starfield';
-
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-});
+import { studioFontVariables } from '@/components/homepage/utils/fonts';
 
 const clerkAppearance = {
   layout: {
@@ -20,27 +14,28 @@ const clerkAppearance = {
     footerActionText: 'hidden',
 
     card: {
-      backgroundColor: 'rgba(255,255,255,0.03)',
-      borderRadius: '20px',
+      backgroundColor: '#202020',
+      border: '1px solid #303030',
+      borderRadius: '16px',
       boxShadow: 'none',
       backdropFilter: 'blur(24px)',
     },
 
     headerTitle: {
-      color: '#fff1eb',
+      color: '#F5F2EB',
       fontWeight: '600',
       letterSpacing: '-0.5px',
     },
     headerSubtitle: {
-      color: 'rgba(255,255,255,0.35)',
-      fontWeight: '300',
+      color: '#A8A29E',
+      fontWeight: '400',
     },
 
     socialButtonsBlockButton: {
-      backgroundColor: 'rgba(255,255,255,0.05)',
-      border: '0.5px solid rgba(255,255,255,0.12)',
-      borderRadius: '12px',
-      color: '#ffd4c2',
+      backgroundColor: '#282828',
+      border: '1px solid #303030',
+      borderRadius: '6px',
+      color: '#F5F2EB',
     },
 
     dividerText: {
@@ -57,24 +52,25 @@ const clerkAppearance = {
     },
 
     formFieldInput: {
-      backgroundColor: 'rgba(255,255,255,0.04)',
-      border: '0.5px solid rgba(255,255,255,0.1)',
-      borderRadius: '12px',
-      color: '#fff1eb',
-      fontWeight: '300',
+      backgroundColor: '#171717',
+      border: '1px solid #303030',
+      borderRadius: '6px',
+      color: '#F5F2EB',
+      fontWeight: '400',
     },
 
     formButtonPrimary: {
-      background: 'linear-gradient(135deg, #FF5000, #FF6A24)',
-      borderRadius: '12px',
-      fontWeight: '500',
+      background: '#FF6B35',
+      color: '#171717',
+      borderRadius: '6px',
+      fontWeight: '600',
       letterSpacing: '0.2px',
       boxShadow: 'none',
     },
 
     footerActionLink: {
-      color: '#FF6A24',
-      fontWeight: '500',
+      color: '#FF6B35',
+      fontWeight: '600',
     },
   },
 };
@@ -86,18 +82,9 @@ export default function RootLayout({
 }) {
   return (
     <ClerkProvider appearance={clerkAppearance}>
-      <html lang="en">
-        <head>
-          <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        </head>
-
-        <body className={sora.className} suppressHydrationWarning>
-          <div className="relative min-h-screen overflow-hidden bg-[#040404] text-slate-200 antialiased">
-            <StarField />
-            <div className="pointer-events-none fixed inset-0">
-              <div className="absolute -top-32 left-1/2 h-[420px] w-[680px] -translate-x-1/2 rounded-full bg-[#FF5000]/10 blur-3xl" />
-              <div className="absolute bottom-0 right-0 h-[360px] w-[360px] rounded-full bg-[#FF5000]/8 blur-3xl" />
-            </div>
+      <html lang="en" className={studioFontVariables}>
+        <body className="font-jakarta" suppressHydrationWarning>
+          <div className="relative flex min-h-screen flex-col overflow-clip bg-warm-white text-charcoal antialiased">
             {children}
           </div>
         </body>

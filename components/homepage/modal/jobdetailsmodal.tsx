@@ -125,36 +125,34 @@ export default function JobDetailsModal({
       className="fixed inset-0 z-50 flex items-end md:items-center justify-center md:p-4">
       {/* backdrop */}
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-charcoal/70 backdrop-blur-sm"
         onClick={onClose}
       />
 
       {/* modal */}
-      <div className="relative flex h-full sm:max-h-[85vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#21160E] to-[#0E0E10] shadow-2xl shadow-black/50">
-        {/* decorative glow */}
-        <div className="pointer-events-none absolute -top-20 -right-20 h-48 w-48 rounded-full bg-[#FF5000]/15 blur-3xl" />
+      <div className="relative flex h-full w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-charcoal-line bg-charcoal-surface text-warm-white shadow-2xl shadow-black/50 sm:max-h-[85vh]">
 
         {/* header */}
-        <div className="relative flex shrink-0 items-start justify-between border-b border-white/5 p-6">
+        <div className="relative flex shrink-0 items-start justify-between border-b border-charcoal-line bg-charcoal p-6">
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FF5000]/15 text-[#FF6A24]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-accent/60 bg-charcoal-elevated text-accent">
               <Sparkles className="h-5 w-5" />
             </span>
 
             <div>
-              <h2 className="text-lg font-bold text-white">
+              <h2 className="font-display text-headline-sm font-semibold text-warm-white">
                 Tell us about the job
               </h2>
 
-              <p className="mt-1 text-sm text-slate-400 hidden md:block">
-                We'll tailor your mock interview to match the role.
+              <p className="mt-1 hidden text-body-md text-stone-muted md:block">
+                We&apos;ll tailor your mock interview to match the role.
               </p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-white/5 hover:text-white"
+            className="rounded-md p-1.5 text-stone-muted transition-colors hover:bg-charcoal-elevated hover:text-warm-white"
             aria-label="Close">
             <X className="h-5 w-5" />
           </button>
@@ -166,8 +164,8 @@ export default function JobDetailsModal({
           <div>
             <label
               htmlFor="jobPosition"
-              className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-300">
-              <Briefcase className="h-4 w-4 text-[#FF5000]" />
+              className="mb-2 flex items-center gap-2 text-label-lg font-semibold text-warm-white">
+              <Briefcase className="h-4 w-4 text-accent" />
               Job position
             </label>
 
@@ -177,7 +175,7 @@ export default function JobDetailsModal({
               value={jobPosition}
               onChange={(e) => setJobPosition(e.target.value)}
               placeholder="e.g. Frontend Engineer at Google"
-              className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-colors focus:border-[#FF5000]/50 focus:ring-2 focus:ring-[#FF5000]/20"
+              className="w-full rounded-md border border-charcoal-line bg-charcoal px-4 py-3 text-body-md text-warm-white placeholder:text-stone-muted/70 outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/25"
             />
           </div>
 
@@ -186,8 +184,8 @@ export default function JobDetailsModal({
           <div>
             <label
               htmlFor="skills"
-              className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-300">
-              <Sparkles className="h-4 w-4 text-[#FF5000]" />
+              className="mb-2 flex items-center gap-2 text-label-lg font-semibold text-warm-white">
+              <Sparkles className="h-4 w-4 text-accent" />
               Your skills
             </label>
 
@@ -197,11 +195,11 @@ export default function JobDetailsModal({
               onChange={(e) => setSkills(e.target.value)}
               placeholder="e.g. React, TypeScript, System Design, REST APIs"
               rows={3}
-              className="w-full resize-none rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-colors focus:border-[#FF5000]/50 focus:ring-2 focus:ring-[#FF5000]/20"
+              className="w-full resize-none rounded-md border border-charcoal-line bg-charcoal px-4 py-3 text-body-md text-warm-white placeholder:text-stone-muted/70 outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/25"
             />
 
-            <p className="mt-1.5 text-xs text-slate-500">
-              Separate skills with commas — we'll match questions to these.
+            <p className="mt-1.5 text-body-sm text-stone-muted">
+              Separate skills with commas — we&apos;ll match questions to these.
             </p>
           </div>
 
@@ -210,8 +208,8 @@ export default function JobDetailsModal({
           <div>
             <label
               htmlFor="customYearsExperience"
-              className="mb-2 flex items-center gap-2 text-sm font-medium text-slate-300">
-              <Clock className="h-4 w-4 text-[#FF5000]" />
+              className="mb-2 flex items-center gap-2 text-label-lg font-semibold text-warm-white">
+              <Clock className="h-4 w-4 text-accent" />
               Years of experience
             </label>
 
@@ -221,9 +219,9 @@ export default function JobDetailsModal({
                   key={option}
                   type="button"
                   onClick={() => setYearsOfExperience(option)}
-                  className={`rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors ${yearsOfExperience === option
-                    ? 'border-[#FF5000]/50 bg-[#FF5000]/15 text-[#ffd4c2]'
-                    : 'border-white/10 bg-black/20 text-slate-400 hover:border-white/20 hover:text-white'
+                  className={`rounded-md border px-3.5 py-2 text-label-lg font-semibold transition-colors ${yearsOfExperience === option
+                    ? 'border-accent bg-accent text-charcoal'
+                    : 'border-charcoal-line bg-charcoal text-stone-muted hover:border-stone-muted hover:text-warm-white'
                     }`}>
                   {option}
                 </button>
@@ -236,24 +234,24 @@ export default function JobDetailsModal({
               value={yearsOfExperience}
               onChange={(e) => setYearsOfExperience(e.target.value)}
               placeholder="Or type your own, e.g. 6 years"
-              className="mt-3 w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-sm text-white placeholder:text-slate-500 outline-none transition-colors focus:border-[#FF5000]/50 focus:ring-2 focus:ring-[#FF5000]/20"
+              className="mt-3 w-full rounded-md border border-charcoal-line bg-charcoal px-4 py-3 text-body-md text-warm-white placeholder:text-stone-muted/70 outline-none transition-colors focus:border-accent focus:ring-2 focus:ring-accent/25"
             />
           </div>
         </div>
 
         {/* footer */}
 
-        <div className="relative flex shrink-0 items-center justify-end gap-3 border-t border-white/5 p-6">
+        <div className="relative flex shrink-0 items-center justify-end gap-3 border-t border-charcoal-line bg-charcoal p-6">
           <button
             onClick={onClose}
-            className="rounded-xl border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-semibold text-slate-300 transition-colors hover:bg-white/10">
+            className="rounded-md border border-charcoal-line px-5 py-2.5 text-label-lg font-semibold text-warm-white transition-colors hover:border-stone-muted">
             Cancel
           </button>
 
           <button
             onClick={handleSubmit}
             disabled={!isValid || loading}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#FF5000] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-[#FF5000]/30 transition-colors hover:bg-[#FF6A24] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#FF5000]">
+            className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-label-lg font-semibold text-charcoal transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40">
             {loading ? (
               <>
                 <LoaderCircle className="h-4 w-4 animate-spin" />

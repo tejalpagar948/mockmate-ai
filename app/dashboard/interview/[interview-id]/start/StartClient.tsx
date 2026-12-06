@@ -191,92 +191,97 @@ export default function StartClient() {
     };
 
     return (
-        <div className="min-h-screen text-white font-sans relative overflow-hidden">
-            <main className="relative  w-[90%] md:w-full lg:max-w-6xl mx-auto py-8">
-                {/* Session header */}
-                <div className="flex items-center justify-between mb-6">
-                    <div>
-                        <h1 className="text-lg font-semibold">
-                            {interviewData?.jobPosition}<span className="text-gray-500 font-normal"> at Mockmate AI</span>
+        <>
+            {/* Session header band */}
+            <section className="border-b border-charcoal-line bg-charcoal text-warm-white">
+                <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-6">
+                    <div className="flex min-w-0 flex-col gap-1">
+                        <span className="font-plex text-label-sm font-semibold uppercase tabular-nums text-accent">
+                            Question {String(activeQ + 1).padStart(2, "0")} of {String(interviewQuestionAnswers.length).padStart(2, "0")}
+                        </span>
+                        <h1 className="truncate font-display text-headline-sm font-semibold text-warm-white sm:text-headline-md">
+                            {interviewData?.jobPosition}
+                            <span className="font-normal text-stone-muted"> at Mock Mate AI</span>
                         </h1>
-                        <p className="text-sm text-gray-500 mt-0.5">
-                            Question {activeQ + 1} of {interviewQuestionAnswers.length}
-                        </p>
                     </div>
-                    <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 hidden md:flex">
+                    <div className="hidden shrink-0 items-center gap-2 rounded-md border border-charcoal-line bg-charcoal-elevated px-3 py-1.5 md:flex">
                         <Circle
                             size={8}
-                            className={isRecording ? "fill-[#FF5000] text-[#FF5000] animate-pulse" : "fill-gray-600 text-gray-600"}
+                            aria-hidden="true"
+                            className={isRecording ? "animate-pulse fill-accent text-accent" : "fill-stone-muted text-stone-muted"}
                         />
-                        <span className="text-sm font-medium tabular-nums text-gray-300">{formatTime(seconds)}</span>
+                        <span className="font-plex text-label-sm font-semibold tabular-nums text-warm-white">
+                            {isRecording ? "REC" : "IDLE"} · {formatTime(seconds)}
+                        </span>
                     </div>
                 </div>
+            </section>
 
-                <div className="grid lg:grid-cols-2 gap-6">
-                    {/* Left column */}
-                    <div className="flex flex-col gap-6">
-                        <QuestionTabs
-                            questions={interviewQuestionAnswers}
-                            activeQ={activeQ}
-                            onQuestionChange={handleQuestionChange}
-                        />
-                        <QuestionCard
-                            question={interviewQuestion}
-                            onSkip={handleSkip}
-                            userAnswer={userAnswer}
-                            interimResult={interimResult}
-                            isLastQuestion={activeQ === interviewQuestionAnswers.length - 1}
-                        />
-                    </div>
-
-                    {/* Right column — video + record */}
-                    <div className="flex flex-col gap-4">
-                        <div className="relative aspect-video rounded-3xl bg-[#040404] border border-white/5 overflow-hidden flex items-center justify-center">
-                            {isEnabled ? (
-                                <LiveVideo className="w-full h-full object-cover" />
-                            ) : (
-                                <div className="flex flex-col items-center gap-4">
-                                    <WebcamIcon size={64} className="text-white/30" />
-                                    <button
-                                        onClick={enableCamera}
-                                        className="flex items-center gap-2 bg-[#FF5000] hover:bg-[#FF6A24] text-white text-sm font-medium px-5 py-2.5 rounded-full transition-colors"
-                                    >
-                                        <Video size={16} />
-                                        Enable Camera & Mic
-                                    </button>
-                                </div>
-                            )}
-
-                            {isEnabled && !isReady && (
-                                <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                                    <span className="text-xs text-gray-400">Requesting access…</span>
-                                </div>
-                            )}
-
-                            {isRecording && (
-                                <div className="absolute top-4 left-4 flex items-center gap-2 bg-black/60 backdrop-blur px-3 py-1.5 rounded-full">
-                                    <Circle size={8} className="fill-[#FF5000] text-[#FF5000] animate-pulse" />
-                                    <span className="text-xs font-medium">Recording</span>
-                                </div>
-                            )}
-                        </div>
-
-                        <RecordPanel
-                            isRecording={isRecording}
-                            isSubmittingAnswer={isSubmittingAnswer}
-                            seconds={seconds}
-                            userAnswer={userAnswer}
-                            interimResult={interimResult}
-                            onRecord={handleRecord}
-                            onPrevious={handlePrevious}
-                            onNext={handleSkip}
-                            onEndInterview={handleEndInterview}
-                            hasPrevious={activeQ > 0}
-                            hasNext={activeQ < interviewQuestionAnswers.length - 1}
-                        />
-                    </div>
+            <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-8 px-6 py-8 lg:grid-cols-2">
+                {/* Left column */}
+                <div className="flex flex-col gap-6">
+                    <QuestionTabs
+                        questions={interviewQuestionAnswers}
+                        activeQ={activeQ}
+                        onQuestionChange={handleQuestionChange}
+                    />
+                    <QuestionCard
+                        question={interviewQuestion}
+                        onSkip={handleSkip}
+                        userAnswer={userAnswer}
+                        interimResult={interimResult}
+                        isLastQuestion={activeQ === interviewQuestionAnswers.length - 1}
+                    />
                 </div>
-            </main >
-        </div >
+
+                {/* Right column — video + record */}
+                <div className="flex flex-col gap-4">
+                    <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl border border-charcoal-line bg-charcoal">
+                        {isEnabled ? (
+                            <LiveVideo className="h-full w-full object-cover" />
+                        ) : (
+                            <div className="flex flex-col items-center gap-4">
+                                <WebcamIcon size={56} className="text-stone-muted/60" aria-hidden="true" />
+                                <button
+                                    type="button"
+                                    onClick={enableCamera}
+                                    className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-label-lg font-semibold text-charcoal transition-colors hover:bg-warm-white"
+                                >
+                                    <Video size={16} aria-hidden="true" />
+                                    Enable Camera & Mic
+                                </button>
+                            </div>
+                        )}
+
+                        {isEnabled && !isReady && (
+                            <div className="absolute inset-0 flex items-center justify-center bg-charcoal/60">
+                                <span className="font-plex text-label-sm font-semibold uppercase text-stone-muted">Requesting access…</span>
+                            </div>
+                        )}
+
+                        {isRecording && (
+                            <div className="absolute top-4 left-4 flex items-center gap-2 rounded-md bg-charcoal/80 px-3 py-1.5 backdrop-blur">
+                                <Circle size={8} className="animate-pulse fill-accent text-accent" aria-hidden="true" />
+                                <span className="font-plex text-label-sm font-semibold uppercase text-warm-white">Recording</span>
+                            </div>
+                        )}
+                    </div>
+
+                    <RecordPanel
+                        isRecording={isRecording}
+                        isSubmittingAnswer={isSubmittingAnswer}
+                        seconds={seconds}
+                        userAnswer={userAnswer}
+                        interimResult={interimResult}
+                        onRecord={handleRecord}
+                        onPrevious={handlePrevious}
+                        onNext={handleSkip}
+                        onEndInterview={handleEndInterview}
+                        hasPrevious={activeQ > 0}
+                        hasNext={activeQ < interviewQuestionAnswers.length - 1}
+                    />
+                </div>
+            </div>
+        </>
     );
 }

@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import { Home, ChevronDown, TrendingUp, TrendingDown } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, TrendingUp, TrendingDown } from "lucide-react";
 
 export interface FeedbackItem {
     id: number;
@@ -19,163 +18,137 @@ interface FeedbackDetailsProps {
     weakestQuestion: FeedbackItem | null;
 }
 
+// Rating badge colours: green = strong, amber = okay, red = weak.
+const badgeTone = (rating: number) => {
+    if (rating >= 8) return "bg-success-soft text-success-ink";
+    if (rating >= 5) return "bg-warning-soft text-warning-ink";
+    return "bg-error-soft text-error-ink";
+};
+
+const LABEL = "font-plex text-label-sm font-semibold uppercase";
+
 export default function FeedbackDetails({
     feedbackList,
     bestQuestion,
     weakestQuestion,
 }: FeedbackDetailsProps) {
-    const [expandedId, setExpandedId] = useState<number | null>(null);
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
+    // The first question starts expanded, as in the report design.
+    const [expandedId, setExpandedId] = useState<number | null>(
+        feedbackList[0]?.id ?? null
+    );
 
     const toggleExpand = (id: number) => {
         setExpandedId((prev) => (prev === id ? null : id));
     };
 
-    // Unified color tokens (matches dashboard brand: #FF5101 / #FF6A24)
-    const tone = (rating: number) => {
-        if (rating >= 8) {
-            return {
-                text: "text-[#FF6A24]",
-                bg: "bg-[#FF5000]/10",
-                border: "border-[#FF5000]/20",
-                bar: "bg-[#FF5101]",
-                glow: "shadow-[0_0_20px_-4px_rgba(255,81,1,0.4)]",
-            };
-        }
-        if (rating >= 5) {
-            return {
-                text: "text-[#FF5101]",
-                bg: "bg-[#FF5101]/10",
-                border: "border-[#FF5101]/20",
-                bar: "bg-[#FF5101]",
-                glow: "shadow-[0_0_20px_-4px_rgba(255,81,1,0.3)]",
-            };
-        }
-        return {
-            text: "text-[#FF6A24]",
-            bg: "bg-[#FF5000]/10",
-            border: "border-[#FF6A24]/20",
-            bar: "bg-[#FF6A24]",
-            glow: "shadow-[0_0_20px_-4px_rgba(255,106,36,0.4)]",
-        };
-    };
+    const highlightCard =
+        "flex h-full flex-col gap-2 rounded-2xl border border-warm-line bg-warm-card p-6 text-left transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
     return (
-        <div className="relative z-10 mx-auto max-w-7xl px-6 pt-4 pb-4 lg:px-8 lg:pt-8">
-            <div className="grid sm:grid-cols-2 gap-4 mb-8 mt-8">
-                {bestQuestion && (
-                    <button
-                        onClick={() => setExpandedId(bestQuestion.id)}
-                        className={`text-left bg-[#0E0E10] hover:border-[#FF5000]/40 hover:-translate-y-0.5 rounded-2xl p-5 transition-all duration-500 opacity-100 translate-y-0`}
-                        style={{ transitionDelay: mounted ? "200ms" : "0ms" }}
-                    >
-                        <div className="flex items-center gap-2 mb-2">
-                            <TrendingUp size={16} className="text-[#FF6A24]" />
-                            <span className="text-xs uppercase tracking-wide font-medium text-[#FF6A24]">
-                                Strongest Answer
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 py-8">
+            {(bestQuestion || weakestQuestion) && (
+                <section aria-label="Performance highlights" className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
+                    {bestQuestion && (
+                        <button type="button" onClick={() => setExpandedId(bestQuestion.id)} className={highlightCard}>
+                            <span className="flex items-center gap-1">
+                                <TrendingUp size={16} className="text-success" aria-hidden="true" />
+                                <span className={`${LABEL} text-success`}>Strongest answer</span>
                             </span>
-                        </div>
-                        <p className="text-sm text-gray-300 line-clamp-2 text-left">
-                            {bestQuestion.question}
-                        </p>
-                    </button>
-                )}
-                {weakestQuestion && (
-                    <button
-                        onClick={() => setExpandedId(weakestQuestion.id)}
-                        className={`text-left bg-[#0E0E10] hover:border-[#FF6A24]/40 hover:-translate-y-0.5 rounded-2xl p-5 transition-all duration-500 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-                            }`}
-                        style={{ transitionDelay: mounted ? "300ms" : "0ms" }}
-                    >
-                        <div className="flex items-center gap-2 mb-2">
-                            <TrendingDown size={16} className="text-[#FF6A24]" />
-                            <span className="text-xs uppercase tracking-wide font-medium text-[#FF6A24]">
-                                Needs Improvement
+                            <span className="line-clamp-2 text-body-md text-charcoal">
+                                {bestQuestion.question}
                             </span>
-                        </div>
-                        <p className="text-sm text-gray-300 line-clamp-2">
-                            {weakestQuestion.question}
-                        </p>
-                    </button>
+                        </button>
+                    )}
+                    {weakestQuestion && (
+                        <button type="button" onClick={() => setExpandedId(weakestQuestion.id)} className={highlightCard}>
+                            <span className="flex items-center gap-1">
+                                <TrendingDown size={16} className="text-warning" aria-hidden="true" />
+                                <span className={`${LABEL} text-warning`}>Needs improvement</span>
+                            </span>
+                            <span className="line-clamp-2 text-body-md text-charcoal">
+                                {weakestQuestion.question}
+                            </span>
+                        </button>
+                    )}
+                </section>
+            )}
+
+            <section className="flex flex-col gap-4">
+                <div className="flex items-center justify-between">
+                    <h2 className={`${LABEL} text-warm-muted`}>All questions</h2>
+                    <span className={`${LABEL} tabular-nums text-warm-muted`}>
+                        {feedbackList.length} reviewed
+                    </span>
+                </div>
+
+                {feedbackList.length === 0 ? (
+                    <p className="rounded-2xl border border-warm-line bg-warm-card p-6 text-body-md text-warm-muted">
+                        No answers were recorded for this interview.
+                    </p>
+                ) : (
+                    <div className="flex flex-col gap-2">
+                        {feedbackList.map((item) => {
+                            const isOpen = expandedId === item.id;
+                            const panelId = `feedback-panel-${item.id}`;
+                            return (
+                                <div
+                                    key={item.id}
+                                    className="overflow-hidden rounded-2xl border border-warm-line bg-warm-card">
+                                    <button
+                                        type="button"
+                                        onClick={() => toggleExpand(item.id)}
+                                        aria-expanded={isOpen}
+                                        aria-controls={panelId}
+                                        className="flex w-full items-center justify-between gap-4 p-6 text-left transition-colors hover:bg-warm-stone/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent">
+                                        <span className="flex min-w-0 items-center gap-4">
+                                            <span
+                                                className={`flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl ${badgeTone(item.rating)}`}>
+                                                <span className="font-plex text-title-md font-semibold leading-none tabular-nums">
+                                                    {item.rating}
+                                                </span>
+                                                <span className="font-plex text-label-sm font-semibold leading-none">/10</span>
+                                            </span>
+                                            <span className="font-display text-title-md font-semibold text-charcoal">
+                                                {item.question}
+                                            </span>
+                                        </span>
+                                        <ChevronDown
+                                            size={20}
+                                            aria-hidden="true"
+                                            className={`shrink-0 text-warm-muted transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                                        />
+                                    </button>
+
+                                    {isOpen && (
+                                        <div
+                                            id={panelId}
+                                            className="flex flex-col gap-4 border-t border-warm-line bg-warm-stone/50 px-6 pt-4 pb-6">
+                                            <div className="flex flex-col gap-2">
+                                                <span className={`${LABEL} text-accent-deep`}>AI Feedback</span>
+                                                <p className="text-body-md text-warm-muted">
+                                                    {item.feedback || "Feedback is not available for this answer yet."}
+                                                </p>
+                                            </div>
+                                            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                                                <div className="flex flex-col gap-2 rounded-xl border border-warm-line bg-warm-card p-4">
+                                                    <span className={`${LABEL} text-warm-muted`}>Your answer</span>
+                                                    <p className="text-body-md text-charcoal">
+                                                        {item.userAnswer || "No answer recorded."}
+                                                    </p>
+                                                </div>
+                                                <div className="flex flex-col gap-2 rounded-xl border border-warm-line bg-warm-card p-4">
+                                                    <span className={`${LABEL} text-warm-muted`}>Correct answer</span>
+                                                    <p className="text-body-md text-charcoal">{item.correctAnswer}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
                 )}
-            </div>
-
-            <p className="text-lg uppercase tracking-wide text-gray-100 font-bold mb-3 px-1">
-                All Questions
-            </p>
-
-            <div className="flex flex-col gap-3">
-                {feedbackList.map((item, index) => {
-                    const isOpen = expandedId === item?.id;
-                    const c = tone(item?.rating);
-                    return (
-                        <div
-                            key={item?.id}
-                            className={`bg-[#0E0E10] rounded-3xl overflow-hidden transition-all duration-500 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-                                }`}
-                            style={{ transitionDelay: mounted ? `${350 + index * 80}ms` : "0ms" }}
-                        >
-                            <button
-                                onClick={() => toggleExpand(item.id)}
-                                className="w-full flex items-center justify-between gap-4 p-5 text-left group"
-                            >
-                                <div className="flex items-center gap-4 min-w-0">
-                                    {/* Score badge — matches dashboard's 91/78/85 boxes */}
-                                    <div
-                                        className={`shrink-0 w-14 h-14 rounded-2xl ${c.bg} border ${c.border} flex flex-col items-center justify-center`}
-                                    >
-                                        <span className={`text-lg font-bold leading-none ${c.text}`}>
-                                            {item?.rating}
-                                        </span>
-                                        <span className="text-[10px] text-gray-500 leading-none mt-1">
-                                            /10
-                                        </span>
-                                    </div>
-
-                                    <div className="min-w-0">
-                                        <p className="text-md text-white truncate group-hover:text-[#ffd4c2] transition-colors mb-1.5">
-                                            {item?.question}
-                                        </p>
-                                    </div>
-                                </div>
-
-                                <ChevronDown
-                                    size={18}
-                                    className={`shrink-0 text-gray-500 transition-transform duration-300 ${isOpen ? "rotate-180 text-[#FF5000]" : ""
-                                        }`}
-                                />
-                            </button>
-
-                            {isOpen && (
-                                <div className="px-5 pb-5 grid gap-3 accordion-open">
-                                    <div className="!bg-[#FF6A2415] rounded-2xl p-4 fade-in-item">
-                                        <p className="text-xs font-medium text-[#FF6A24] mb-1.5">
-                                            Your Answer
-                                        </p>
-                                        <p className="text-sm text-gray-300">{item?.userAnswer}</p>
-                                    </div>
-                                    <div className="bg-[#FF5000]/5 rounded-2xl p-4 fade-in-item">
-                                        <p className="text-xs font-medium text-[#FF6A24] mb-1.5">
-                                            Correct Answer
-                                        </p>
-                                        <p className="text-sm text-gray-300">{item?.correctAnswer}</p>
-                                    </div>
-                                    <div className="!bg-[#FF5000]/8 rounded-2xl p-4 fade-in-item">
-                                        <p className="text-xs font-medium text-[#FF5000] mb-1.5">
-                                            Feedback
-                                        </p>
-                                        <p className="text-sm text-gray-300">{item?.feedback}</p>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                    );
-                })}
-            </div>
+            </section>
         </div>
     );
 }

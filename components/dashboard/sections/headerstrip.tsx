@@ -1,6 +1,7 @@
 // components/dashboard/HeaderStrip.tsx
 "use client"
 
+import { Mic } from 'lucide-react';
 import { useInterviewModal } from '@/app/context/interview-modal-context';
 import { ScoreRing } from './scorering';
 import {
@@ -18,7 +19,7 @@ interface HeaderStripProps {
 export function HeaderStrip({ userName, stats, latestSessionDate }: HeaderStripProps) {
   const { openModal } = useInterviewModal();
 
-  const { totalSessions, completedSessions, avgRating } = stats;
+  const { totalSessions, completedSessions, avgRating, ratedCount } = stats;
 
   const statusLine =
     totalSessions === 0
@@ -32,55 +33,53 @@ export function HeaderStrip({ userName, stats, latestSessionDate }: HeaderStripP
         }`;
 
   return (
-    <div className="rounded-2xl border border-white/[0.07] bg-gradient-to-br from-[#FF5000]/8 to-[#FF5000]/0 bg-[#0E0E10] px-5 py-5 sm:px-6">
-      <div className="flex flex-col gap-5 md:flex-row md:items-center">
-        <div className="min-w-0 flex-1">
-          <p className="text-white/50 text-sm mb-1">Welcome back,</p>
-          <h1 className="text-xl sm:text-2xl font-semibold text-white truncate mb-1">
-            {userName}
+    <section className="border-b border-charcoal-line bg-charcoal text-warm-white">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-8 md:flex-row md:items-center md:justify-between">
+        <div className="flex min-w-0 flex-col gap-1">
+          <div className="mb-1 inline-flex items-center gap-2 self-start rounded-full border border-charcoal-line bg-charcoal-surface px-3 py-1">
+            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+            <span className="font-plex text-label-sm font-semibold uppercase text-warm-white/90">
+              Interview Studio · Active
+            </span>
+          </div>
+          <h1 className="truncate font-display text-headline-md font-bold text-warm-white lg:text-headline-lg">
+            Welcome back, <span className="text-accent">{userName}</span>
           </h1>
-          <p
-            className="text-white/40 text-xs sm:text-sm"
-            suppressHydrationWarning>
+          <p className="text-body-sm tabular-nums text-warm-white/75" suppressHydrationWarning>
             {statusLine}
           </p>
         </div>
 
-        <div className="flex items-center gap-4 sm:gap-6 md:shrink-0">
-          <div className="relative flex items-center justify-center">
-            <ScoreRing score={avgRating} max={10} size={72} />
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              {avgRating !== null ? (
-                <>
-                  <span className="text-lg font-bold text-[#FF5101] leading-none">
-                    {avgRating.toFixed(1)}
-                  </span>
-                  <span className="text-white/40 text-[10px] mt-1">/ 10 avg</span>
-                </>
-              ) : (
-                <span className="text-white/40 text-[10px] px-3 text-center leading-tight">
-                  no ratings yet
-                </span>
-              )}
+        <div className="flex flex-wrap items-center gap-4 md:shrink-0">
+          {/* Average score ring */}
+          <div className="flex items-center gap-4 rounded-2xl border border-charcoal-line bg-charcoal-surface px-4 py-2">
+            <div className="relative flex h-12 w-12 items-center justify-center">
+              <ScoreRing score={avgRating} max={10} size={48} strokeWidth={4} />
+              <span className="absolute font-plex text-label-md font-semibold tabular-nums text-warm-white">
+                {avgRating !== null ? avgRating.toFixed(1) : '—'}
+              </span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-label-md font-semibold tabular-nums text-warm-white">
+                / 10 avg
+              </span>
+              <span className="text-body-sm tabular-nums text-warm-white/75">
+                {ratedCount > 0
+                  ? `${ratedCount} rated answer${ratedCount === 1 ? '' : 's'}`
+                  : 'no ratings yet'}
+              </span>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={openModal}
-            className="bg-[#FF5000] hover:bg-[#FF6A24] transition-colors text-white text-sm font-medium px-5 py-2.5 rounded-xl flex items-center gap-2 shrink-0">
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5">
-              <polygon points="5 3 19 12 5 21 5 3" />
-            </svg>
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3 text-label-lg font-semibold text-charcoal transition-colors duration-150 hover:bg-warm-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <Mic className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
             New Interview
           </button>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

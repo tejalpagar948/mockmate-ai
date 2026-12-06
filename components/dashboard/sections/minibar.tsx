@@ -2,17 +2,20 @@
 
 interface MiniBarProps {
   value: number;
+  /** accent = orange (ratings / recency), ink = charcoal (counts) */
+  tone?: 'accent' | 'ink';
 }
 
-export function MiniBar({ value }: MiniBarProps) {
-  const color =
-    value >= 85 ? 'bg-[#FF5101]' : value >= 70 ? 'bg-[#FF5101]' : 'bg-[#FF6A24]';
+export function MiniBar({ value, tone = 'ink' }: MiniBarProps) {
+  const clamped = Math.max(0, Math.min(100, value));
 
   return (
-    <div className="w-full bg-white/5 rounded-full h-1.5 mt-1">
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-warm-stone">
       <div
-        className={`${color} h-1.5 rounded-full transition-all duration-700`}
-        style={{ width: `${value}%` }}
+        className={`h-full rounded-full transition-all duration-700 ${
+          tone === 'accent' ? 'bg-accent' : 'bg-charcoal'
+        }`}
+        style={{ width: `${clamped}%` }}
       />
     </div>
   );

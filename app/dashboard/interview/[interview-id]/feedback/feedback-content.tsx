@@ -34,10 +34,9 @@ export default function FeedbackContent({
             <HeroScore
                 score={Number(countRating)}
                 maxScore={10}
-                userName="Your Feedback Report"
-                greeting="Interview complete"
+                title="Your Feedback Report"
+                eyebrow="Interview complete"
                 subtitle={`Reviewed across ${feedbackList.length} questions`}
-                showNewInterviewButton={false}
             />
 
             <FeedbackDetails
