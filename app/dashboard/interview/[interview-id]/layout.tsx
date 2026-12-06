@@ -14,9 +14,9 @@ export default function InterviewLayout({
                 position="top-right"
                 toastOptions={{
                     style: {
-                        background: "#111017",
-                        border: "1px solid rgba(255,255,255,0.1)",
-                        color: "white",
+                        background: "#202020",
+                        border: "1px solid #303030",
+                        color: "#F5F2EB",
                     },
                 }}
             />

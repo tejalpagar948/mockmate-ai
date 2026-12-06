@@ -25,7 +25,7 @@ export function SkillCard({ skill, variant = 'tile' }: SkillCardProps) {
           <span className="text-white/60">{name}</span>
           <div className="flex items-center gap-1.5">
             <span
-              className={delta >= 0 ? 'text-green-400' : 'text-red-400'}
+              className={delta >= 0 ? 'text-[#FF5101]' : 'text-[#FF6A24]'}
               style={{ fontSize: 10 }}>
               {delta >= 0 ? '▲' : '▼'}
               {Math.abs(delta)}
@@ -39,14 +39,14 @@ export function SkillCard({ skill, variant = 'tile' }: SkillCardProps) {
   }
 
   return (
-    <div className="bg-[#12121a] border border-white/[0.07] rounded-xl p-5">
+    <div className="bg-[#0E0E10] border border-white/[0.07] rounded-xl p-5">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-white font-medium text-sm">{name}</h3>
         <span
           className={`text-xs font-medium px-2 py-0.5 rounded-full ${
             delta >= 0
-              ? 'bg-green-400/10 text-green-400'
-              : 'bg-red-400/10 text-red-400'
+              ? 'bg-[#FF5101]/10 text-[#FF5101]'
+              : 'bg-[#FF6A24]/10 text-[#FF6A24]'
           }`}>
           {delta >= 0 ? '+' : ''}
           {delta} pts
@@ -62,10 +62,10 @@ export function SkillCard({ skill, variant = 'tile' }: SkillCardProps) {
         <div
           className={`h-2 rounded-full ${
             score >= 85
-              ? 'bg-green-400'
+              ? 'bg-[#FF5101]'
               : score >= 70
-              ? 'bg-violet-400'
-              : 'bg-red-400'
+              ? 'bg-[#FF5101]'
+              : 'bg-[#FF6A24]'
           }`}
           style={{ width: `${score}%` }}
         />

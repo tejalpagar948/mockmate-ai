@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Mock Mate AI logo mark: orange waveform on a charcoal tile (matches the navbar logo) -->
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="#282828" stroke="#FF6B35" stroke-width="2"/>
+  <svg x="6" y="6" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF6B35" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 10v3"/>
+    <path d="M6 6v11"/>
+    <path d="M10 3v18"/>
+    <path d="M14 8v7"/>
+    <path d="M18 5v13"/>
+    <path d="M22 10v3"/>
+  </svg>
+</svg>

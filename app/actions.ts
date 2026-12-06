@@ -245,6 +245,7 @@ ${item.userAnswer}
         const response = await ai.models.generateContent({
             model: "gemini-2.5-flash",
             contents: [{ role: "user", parts: [{ text: prompt }] }],
+            config: { responseMimeType: "application/json" },
         });
 
         const cleaned = response.text
@@ -268,16 +269,16 @@ ${item.userAnswer}
             throw new Error("AI response did not cover all pending questions");
         }
 
-        await db.transaction(async (tx) => {
-            for (let i = 0; i < pending.length; i++) {
-                await tx.update(UserAnswer)
-                    .set({
-                        rating: String(parsed.results[i].rating),
-                        feedback: parsed.results[i].feedback,
-                    })
-                    .where(eq(UserAnswer.id, pending[i].id));
-            }
-        });
+        // neon-http has no interactive transactions; batch() runs these atomically.
+        const updates = pending.map((item, i) =>
+            db.update(UserAnswer)
+                .set({
+                    rating: String(parsed.results[i].rating),
+                    feedback: parsed.results[i].feedback,
+                })
+                .where(eq(UserAnswer.id, item.id))
+        );
+        await db.batch(updates as [typeof updates[number], ...typeof updates]);
 
         return { success: true };
     } catch (error: any) {

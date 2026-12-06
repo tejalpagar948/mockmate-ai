@@ -2,6 +2,8 @@
 import { getInterviewDetails } from "@/utils/queries";
 import { redirect } from "next/navigation";
 import { InterviewDataProvider } from "@/app/context/interview-data-context";
+import Navbar from "@/components/homepage/sections/navbar";
+import Footer from "@/components/homepage/sections/footer";
 import StartClient from "./StartClient";
 
 interface StartPageProps {
@@ -17,8 +19,14 @@ export default async function StartPage({ params }: StartPageProps) {
   }
 
   return (
-    <InterviewDataProvider interviewId={interviewId} initialData={interviewData}>
-      <StartClient />
-    </InterviewDataProvider>
+    <>
+      <Navbar variant="dashboard" />
+      <main className="flex flex-1 flex-col">
+        <InterviewDataProvider interviewId={interviewId} initialData={interviewData}>
+          <StartClient />
+        </InterviewDataProvider>
+      </main>
+      <Footer />
+    </>
   );
 }

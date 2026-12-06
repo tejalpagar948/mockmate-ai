@@ -1,31 +1,24 @@
-import { ArrowRight } from 'lucide-react';
-
-const STEPS = [
-  { n: '01', t: 'Pick a role' },
-  { n: '02', t: 'Run the interview' },
-  { n: '03', t: 'Get your score' },
-  { n: '04', t: 'Fix weak spots' },
-];
+import { PROCESS_STEPS } from '../utils/constants';
 
 export default function ProcessStrip() {
   return (
-    <section className="relative z-10 mx-auto max-w-7xl px-6 py-10 md:py-12 lg:px-8" id='process'>
-      <div className="rounded-3xl border border-white/5 bg-gradient-to-br from-[#15101F] to-[#0E0B17] p-8 sm:p-10">
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
-          {STEPS.map((step, i) => (
-            <div
+    <section
+      id="process"
+      className="relative scroll-mt-16 border-y border-warm-line bg-warm-low py-12">
+      <div className="mx-auto max-w-7xl px-6">
+        <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {PROCESS_STEPS.map((step) => (
+            <li
               key={step.n}
-              className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-3">
-              <span className="text-2xl font-bold text-violet-500/40">
-                {step.n}
+              className="flex flex-col gap-2 rounded-2xl border border-warm-line bg-warm-card p-6">
+              <span className="font-plex text-label-sm font-semibold tabular-nums text-accent">
+                STEP {step.n}
               </span>
-              <p className="text-sm font-semibold text-white">{step.t}</p>
-              {i < STEPS.length - 1 && (
-                <ArrowRight className="hidden h-4 w-4 text-slate-600 lg:block" />
-              )}
-            </div>
+              <h3 className="text-title-md font-semibold text-charcoal">{step.title}</h3>
+              <p className="text-pretty text-body-sm text-warm-muted">{step.desc}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

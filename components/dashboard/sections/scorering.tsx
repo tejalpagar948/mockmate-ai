@@ -1,50 +1,40 @@
 // components/dashboard/ScoreRing.tsx
 
 interface ScoreRingProps {
-  score: number;
+  score: number | null;
+  max?: number;
   size?: number;
+  strokeWidth?: number;
 }
 
-export function ScoreRing({ score, size = 80 }: ScoreRingProps) {
-  const r = size / 2 - 8;
+/** Progress ring for dark (charcoal) surfaces. */
+export function ScoreRing({ score, max = 100, size = 80, strokeWidth = 5 }: ScoreRingProps) {
+  const r = size / 2 - strokeWidth;
   const circ = 2 * Math.PI * r;
-  const fill = (score / 100) * circ;
-  const color = score >= 85 ? '#4ade80' : score >= 70 ? '#a78bfa' : '#f87171';
+  const fill = score !== null ? Math.max(0, Math.min(1, score / max)) * circ : 0;
 
   return (
-    <svg width={size} height={size} className="rotate-[-90deg]">
+    <svg width={size} height={size} className="-rotate-90" aria-hidden="true">
       <circle
         cx={size / 2}
         cy={size / 2}
         r={r}
         fill="none"
-        stroke="#ffffff12"
-        strokeWidth="6"
+        className="stroke-charcoal-line"
+        strokeWidth={strokeWidth}
       />
-      <circle
-        cx={size / 2}
-        cy={size / 2}
-        r={r}
-        fill="none"
-        stroke={color}
-        strokeWidth="6"
-        strokeDasharray={`${fill} ${circ}`}
-        strokeLinecap="round"
-      />
-      <text
-        x="50%"
-        y="50%"
-        dominantBaseline="middle"
-        textAnchor="middle"
-        style={{
-          fill: color,
-          fontSize: size < 60 ? '12px' : '16px',
-          fontWeight: 700,
-          transform: 'rotate(90deg)',
-          transformOrigin: 'center',
-        }}>
-        {score}
-      </text>
+      {score !== null && (
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          className="stroke-accent"
+          strokeWidth={strokeWidth}
+          strokeDasharray={`${fill} ${circ}`}
+          strokeLinecap="round"
+        />
+      )}
     </svg>
   );
 }

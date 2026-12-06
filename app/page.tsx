@@ -11,16 +11,19 @@ import { InterviewModalProvider } from './context/interview-modal-context';
 export default function Homepage() {
   return (
     <InterviewModalProvider>
-      <Navbar variant='landing' />
-      <main>
-        <HeroSection />
-        <BentoFeatures />
-        <ProcessStrip />
-        <FaqSection />
-        <CtaSection />
-      </main>
-      <Footer />
-      <InterviewModalClient />
+      <div className="flex min-h-screen flex-col">
+        <Navbar variant='landing' />
+        <main className="flex-1">
+          <HeroSection />
+          <BentoFeatures />
+          <ProcessStrip />
+          <FaqSection />
+          <CtaSection />
+        </main>
+        <Footer variant='landing' />
+        <InterviewModalClient />
+      </div>
     </InterviewModalProvider>
   );
 }
+

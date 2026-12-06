@@ -21,15 +21,16 @@ export default function NavControlButton({
 }: NavControlButtonProps) {
 
     const baseClasses =
-        "flex-1 flex items-center justify-center gap-1.5 rounded-xl py-3 text-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
+        "flex-1 flex items-center justify-center gap-1.5 rounded-xl py-3 text-label-lg font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
 
     const variantClasses =
         variant === "end"
-            ? "text-red-400 bg-red-500/10 border border-red-500/20 hover:bg-red-500/20"
-            : "text-white/70 bg-white/5 border border-white/10 hover:bg-white/10";
+            ? "bg-charcoal text-warm-white border border-charcoal hover:bg-charcoal-elevated disabled:hover:bg-charcoal"
+            : "bg-warm-card text-charcoal border border-warm-line hover:border-charcoal disabled:hover:border-warm-line";
 
     return (
         <button
+            type="button"
             onClick={onClick}
             disabled={disabled}
             className={`${baseClasses} ${variantClasses}`}

@@ -1,127 +1,106 @@
 // components/dashboard/InterviewCard.tsx
 "use client"
 import Link from 'next/link';
-
-export interface Interview {
-  id: number;
-  jsonMockResp: string;
-  jobPosition: string;
-  jobDesc: string;
-  jobExperience: string;
-  createdBy: string;
-  createdAt: Date;
-  mockId: string;
-}
-
-export interface UserAnswer {
-  id: number;
-  mockIdRef: string;
-  question: string;
-  correctAnswer: string;
-  userAnswer: string;
-  rating: string;
-  feedback: string;
-  userEmail: string;
-  createdAt: Date;
-}
+import { ArrowRight } from 'lucide-react';
+import { formatRelativeDate } from '../utils/format';
+import type { Interview, SessionStat } from '../utils/session';
 
 interface InterviewCardProps {
   interview: Interview;
-  isExpanded: boolean;
-  onToggle: (id: number) => void;
-  /** 'compact' shows smaller score box; 'full' shows larger with extra padding */
-  variant?: 'compact' | 'full';
+  stat?: SessionStat;
 }
 
-export function InterviewCard({
-  interview,
-  isExpanded,
-  onToggle,
-  variant = 'compact',
-}: InterviewCardProps) {
-  const {
-    id,
-    jobPosition,
-    jobExperience,
-    createdAt,
-    jsonMockResp,
-    jobDesc,
-    createdBy,
-    mockId,
-  } = interview;
+export function InterviewCard({ interview, stat }: InterviewCardProps) {
+  const { jobPosition, jobExperience, createdAt, jobDesc, status, mockId } =
+    interview;
 
-  const scoreBoxSize =
-    variant === 'full' ? 'w-16 h-16 text-2xl' : 'w-14 h-14 text-xl';
+  const completed = status === 'completed';
+  const questionCount = stat?.questionCount ?? 0;
+  const answeredCount = stat?.answeredCount ?? 0;
+  const avgRating = stat?.avgRating ?? null;
 
-  const padding = variant === 'full' ? 'p-5' : 'p-4';
+  const tags = Array.from(
+    new Map(
+      jobDesc
+        .split(',')
+        .map((tag) => tag.trim())
+        .filter(Boolean)
+        .map((tag) => [tag.toLowerCase(), tag])
+    ).values()
+  );
 
-  //  const textColor = getScoreTextColor(score);
-  // const bgColor = getScoreBgColor(score);
+  const href = completed
+    ? `/dashboard/interview/${mockId}/feedback`
+    : `/dashboard/interview/${mockId}`;
 
   return (
-    <div className={`bg-[#12121a] border border-white/[0.07] rounded-xl ${padding} cursor-pointer hover:border-violet-500/30 transition-all`}>
-      <Link
-        href={`/dashboard/interview/${mockId}/feedback`}
-      // onClick={() => onToggle(id)}
-      >
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2 mb-0.5">
-              <span className="text-white font-medium text-sm">{jobPosition}</span>
-              <span className="text-white/30 text-xs">
-                {variant === 'full' ? `· ${jobExperience}` : `at ${jobExperience}`}
-              </span>
-            </div>
-            <p className="text-white/30 text-xs mb-2">
-              {createdAt ? new Date(createdAt).toDateString() : "Unknown date"}
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {jobDesc.split(",").map((tag) => (
+    <Link
+      href={href}
+      className="group flex items-center justify-between gap-4 rounded-2xl border border-warm-line bg-warm-card p-5 transition-colors duration-150 hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:p-6">
+      <div className="flex min-w-0 items-center gap-4">
+        {avgRating !== null ? (
+          <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-accent-soft text-accent-ink">
+            <span className="font-plex text-title-md font-semibold leading-none tabular-nums">
+              {avgRating.toFixed(1)}
+            </span>
+            <span className="font-plex text-label-sm font-semibold leading-none">/10</span>
+          </div>
+        ) : (
+          <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-warm-stone text-warm-muted">
+            <span className="text-center font-plex text-label-sm font-semibold leading-tight">
+              not
+              <br />
+              rated
+            </span>
+          </div>
+        )}
+
+        <div className="flex min-w-0 flex-col gap-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="max-w-full truncate font-display text-title-md font-semibold text-charcoal">
+              {jobPosition}
+            </h3>
+            <span
+              className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-label-md font-semibold ${
+                completed
+                  ? 'bg-success-soft text-success-ink'
+                  : 'bg-warning-soft text-warning-ink'
+              }`}>
+              {completed ? 'Completed' : 'In progress'}
+            </span>
+          </div>
+
+          <p className="truncate text-body-sm tabular-nums text-warm-muted" suppressHydrationWarning>
+            {jobExperience} · {formatRelativeDate(createdAt)} ·{' '}
+            {questionCount > 0
+              ? `${answeredCount}/${questionCount} answered`
+              : 'no questions'}
+          </p>
+
+          {tags.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1">
+              {tags.slice(0, 3).map((tag) => (
                 <span
                   key={tag}
-                  className="text-[10px] bg-white/5 text-white/50 px-2 py-0.5 rounded-full border border-white/[0.07]">
+                  className="rounded-md bg-warm-stone px-2 py-0.5 font-plex text-label-sm font-semibold text-charcoal">
                   {tag}
                 </span>
               ))}
+              {tags.length > 3 && (
+                <span className="rounded-md bg-warm-stone px-2 py-0.5 font-plex text-label-sm font-semibold tabular-nums text-charcoal">
+                  +{tags.length - 3} more
+                </span>
+              )}
             </div>
-          </div>
-
-          {/* Score badge */}
-          {/* <div
-          className={`${bgColor} ${textColor} ${scoreBoxSize} font-bold rounded-xl flex items-center justify-center shrink-0`}>
-          {score}
-        </div> */}
-        </div>
-
-        {/* Expanded breakdown */}
-        {/* {isExpanded && (
-        <div
-          className={`mt-4 pt-4 border-t border-white/[0.06] grid gap-3 ${variant === 'full' ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-2'
-            }`}>
-          {Object.entries(breakdown).map(([key, value]) =>
-            variant === 'full' ? (
-              <div
-                key={key}
-                className="bg-white/[0.03] rounded-xl p-3 border border-white/[0.05]">
-                <p className="text-white/40 text-xs capitalize mb-1">{key}</p>
-                <p className={`text-lg font-bold ${getScoreTextColor(value)}`}>
-                  {value}
-                </p>
-                <MiniBar value={value} />
-              </div>
-            ) : (
-              <div key={key}>
-                <div className="flex justify-between text-xs mb-1">
-                  <span className="text-white/50 capitalize">{key}</span>
-                  <span className="text-white/70">{value}</span>
-                </div>
-                <MiniBar value={value} />
-              </div>
-            )
           )}
         </div>
-      )} */}
-      </Link >
-    </div>
+      </div>
+
+      <ArrowRight
+        size={20}
+        className="shrink-0 text-warm-muted transition-colors group-hover:text-accent"
+        aria-hidden="true"
+      />
+    </Link>
   );
 }

@@ -13,15 +13,16 @@ interface QuestionTabsProps {
 
 export default function QuestionTabs({ questions, activeQ, onQuestionChange }: QuestionTabsProps) {
     return (
-        <div className="flex flex-wrap gap-1.5">
+        <div className="inline-flex max-w-full flex-wrap gap-1 self-start rounded-2xl border border-warm-line bg-warm-stone p-1">
             {questions.map((item, i) => (
                 <button
                     key={i}
+                    type="button"
                     onClick={() => onQuestionChange(i)}
-                    aria-selected={i === activeQ}
-                    className={`px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${i === activeQ
-                        ? "bg-violet-600 text-white"
-                        : "bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white"
+                    aria-pressed={i === activeQ}
+                    className={`rounded-xl px-3.5 py-2 text-label-lg font-semibold transition-colors ${i === activeQ
+                        ? "bg-charcoal text-warm-white"
+                        : "text-warm-muted hover:text-charcoal"
                         }`}
                 >
                     Question {i + 1}
